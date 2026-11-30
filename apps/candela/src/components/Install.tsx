@@ -79,7 +79,7 @@ export function Install() {
         <span>
           candela is also the scripting language of <a href={LUMEN_URL}>Lumen</a>.
         </span>
-        <span>Pre-1.0: the language moves between releases.</span>
+        <span>Beta: the language moves between releases.</span>
       </footer>
     </section>
   );
