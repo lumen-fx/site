@@ -89,7 +89,7 @@ export function App() {
             </p>
             <InstallCommand />
             <p className="hero__links">
-              <a className="btn btn--flame" href={doc("getting-started/hello-world/")}>
+              <a className="btn btn--accent" href={doc("getting-started/hello-world/")}>
                 Get started
               </a>
               <a className="btn btn--quiet" href={DOCS_URL}>
@@ -123,7 +123,7 @@ export function App() {
           </p>
           <InstallCommand />
           <p className="hero__links">
-            <a className="btn btn--flame" href={doc("getting-started/hello-world/")}>
+            <a className="btn btn--accent" href={doc("getting-started/hello-world/")}>
               Get started
             </a>
             <a className="btn btn--quiet" href={doc("getting-started/install/")}>

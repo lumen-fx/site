@@ -1,4 +1,4 @@
-// The Candela flame mark, served from public/. Sized inline so it sits with the
+// The candela flame mark, served from public/. Sized inline so it sits with the
 // wordmark at any scale.
 export function CandelaMark({ size = 28 }: { size?: number }) {
   return (
