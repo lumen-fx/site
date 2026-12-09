@@ -502,6 +502,35 @@ main {
   color: var(--faint);
 }
 
+/* ---------- built on Lumen ---------- */
+
+.prod {
+  display: grid;
+  gap: clamp(36px, 6vh, 64px);
+  margin-top: 18px;
+}
+.prod__item {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: end;
+  margin: 0;
+}
+.prod__name {
+  font-size: 22px;
+  font-weight: 650;
+}
+.prod__body {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--dim);
+}
+.prod__link {
+  display: inline-block;
+  margin-top: 12px;
+  font: 14px var(--font-mono);
+}
+
 /* ---------- gallery ---------- */
 
 .gallery__panel {
@@ -917,7 +946,8 @@ main {
     margin-top: 0;
     max-width: 520px;
   }
-  .gallery__panel {
+  .gallery__panel,
+  .prod__item {
     grid-template-columns: minmax(0, 1fr);
   }
   .reload {

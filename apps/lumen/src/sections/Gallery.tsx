@@ -16,9 +16,9 @@ export function Gallery() {
       title="Real apps, in the repo, rendered by Lumen."
       lede={
         <>
-          Every screenshot on this page is a Lumen app from the{" "}
-          <a href={APPS_URL}>apps directory</a>, run headless and captured with{" "}
-          <code>lumenc screenshot</code>. Clone the repo and run any of them.
+          These apps are in the <a href={APPS_URL}>apps directory</a>, run headless and
+          captured with <code>lumenc screenshot</code>. The data in them is invented. Clone the
+          repo and run any of them.
         </>
       }
     >
