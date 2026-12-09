@@ -565,6 +565,9 @@ main {
   white-space: pre;
   word-wrap: normal;
 }
+.editor__paint > code {
+  font-size: inherit;
+}
 .editor__paint {
   pointer-events: none;
   color: var(--code-fg);
