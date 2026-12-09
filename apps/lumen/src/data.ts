@@ -1,8 +1,11 @@
 // Landing content for Lumen. Code samples come from the generated module, read
 // out of the lumen repo and the counter template at build time. Screenshots in
-// public/shots/ are real Lumen apps from the lumen repo's apps/ directory,
-// rendered by Lumen itself: `lumenc run <app> --headless --dpr 2`, then
-// `lumenc screenshot`. Each has a 1x and a 2x WebP.
+// public/shots/ are rendered by Lumen itself. The example apps come from the
+// lumen repo's apps/ directory: `lumenc run <app> --headless --dpr 2`, then
+// `lumenc screenshot`. Keystone and pixl are separate apps built on Lumen:
+// pixl was captured from a headless run, Keystone inside a headless weston so
+// its game process could share frames with it. Each shot has a 1x and a 2x
+// WebP.
 import type { Lang } from "./lib/highlight";
 import {
   COUNTER_CDL,
@@ -46,23 +49,66 @@ const shot = (name: string, title: string, w: number, h: number, alt: string): S
   alt,
 });
 
-const DATAGRID = shot(
-  "datagrid",
-  "Market Watch",
-  1400,
+const LOOKOUT = shot(
+  "lookout",
+  "Lookout",
+  1440,
   900,
-  "Market Watch, a Lumen app: a sidebar of views and a table of coin prices with 24 hour change and a trend bar per row.",
+  "Lookout, a Lumen operations dashboard: four headline numbers with sparklines, a p95 latency chart for three regions against a dashed objective line, a list of incidents, a service table with CPU bars, and an error budget ring.",
 );
-const NOTES = shot(
-  "notes",
-  "Margin",
-  1000,
-  720,
-  "Margin, a Lumen app: a note list, a markdown editor, and a live preview in a light theme.",
+const ARCLINE = shot(
+  "arcline",
+  "Arcline",
+  1440,
+  900,
+  "Arcline, a Lumen music arrangement view: a transport bar, eight coloured tracks of clips with waveforms and MIDI notes under a moving playhead, a drum machine, compressor and EQ for the selected track, and a mixer with level meters.",
+);
+const QUARRY = shot(
+  "quarry-palette",
+  "Quarry",
+  1440,
+  900,
+  "Quarry, a Lumen code editor view: a file tree and outline on the left, syntax-highlighted Rust with a minimap, a terminal panel with a test run, and the command palette open over the editor listing files to go to.",
 );
 
-export const HERO_BACK = DATAGRID;
-export const HERO_FRONT = NOTES;
+export const HERO_BACK = ARCLINE;
+export const HERO_FRONT = LOOKOUT;
+
+// Production editors built on Lumen, outside the Lumen repo.
+export const PIXL_URL = "https://github.com/lumen-fx/pixl";
+
+export interface ProductionApp {
+  name: string;
+  body: string;
+  link?: { href: string; label: string };
+  shot: Shot;
+}
+
+export const PRODUCTION: ProductionApp[] = [
+  {
+    name: "Keystone",
+    body: "A game editor for Bevy and Drift games, in development and not released yet. The game runs in its own process, and the Scene view shows the frames it renders on the GPU through Lumen's surface element, shared rather than copied. Around it: a hierarchy, an inspector for the game's own components, gizmos, and an asset browser.",
+    shot: shot(
+      "keystone",
+      "Keystone",
+      1440,
+      900,
+      "Keystone editing a Bevy example game: a 3D courtyard with gems, slimes and a lava pool in the Scene view, a move gizmo on the selected Patrol Slime, the scene hierarchy on the left, the inspector with the slime's route and speed on the right, and an asset browser with model thumbnails below.",
+    ),
+  },
+  {
+    name: "pixl",
+    body: "A pixel-art editor for animation and sprites, written with Lumen's Rust SDK: layers, frames and a timeline, a colour picker and palette, and panels that dock. Open source, with releases for Linux, macOS and Windows.",
+    link: { href: PIXL_URL, label: "github.com/lumen-fx/pixl" },
+    shot: shot(
+      "pixl",
+      "pixl",
+      1440,
+      900,
+      "pixl editing a four-frame pixel-art scene of a snowy log cabin at night with a campfire, pines and a full moon, with the tool bar on the left, a timeline of named layers below, and colour, palette and history panels on the right.",
+    ),
+  },
+];
 
 export const COUNTER_SHOT = shot(
   "counter-before",
@@ -111,64 +157,37 @@ export interface GalleryApp {
 
 export const GALLERY: GalleryApp[] = [
   {
-    dir: "tracker",
-    body: "A week of habits as a grid of toggles bound to signals, with derived totals in the header.",
-    shot: shot(
-      "tracker",
-      "Streak",
-      920,
-      560,
-      "Streak, a Lumen habit tracker: four habits by seven days of toggles, with check totals above.",
-    ),
+    dir: "lookout",
+    body: "An operations dashboard. The charts are canvases the script redraws every second from a seeded generator, and the service table and incidents are array signals rendered by <for>.",
+    shot: LOOKOUT,
   },
   {
-    dir: "kanban",
-    body: "A kanban board with add, edit, move and live search. One array signal holds every card, and the lanes follow it.",
-    shot: shot(
-      "kanban",
-      "Lanes",
-      1040,
-      720,
-      "Lanes, a Lumen kanban board with Backlog, In progress and Done columns of cards.",
-    ),
+    dir: "arcline",
+    body: "A music arrangement view. Clips, waveforms, knobs and meters are drawn on canvas, and the playhead runs from the frame loop. It plays no sound.",
+    shot: ARCLINE,
   },
   {
-    dir: "music",
-    body: "A music player. Declaring the lumen-audio module in lumen.toml gives its script playback.",
-    shot: shot(
-      "music",
-      "Waveform",
-      1080,
-      760,
-      "Waveform, a Lumen music player: playlists on the left, a track table, and a transport bar.",
-    ),
-  },
-  {
-    dir: "datagrid",
-    body: "Live prices from the CoinGecko API in a table that builds only the rows in view.",
-    shot: DATAGRID,
-  },
-  {
-    dir: "notes",
-    body: "A markdown editor with a live preview. Its script calls a small C library to parse each line.",
-    shot: NOTES,
+    dir: "quarry",
+    body: "A code editor view. A tokenizer in the script turns Rust, TOML and Markdown into one label per token, and the command palette opens files.",
+    shot: QUARRY,
   },
 ];
 
-// One save during a live run of Lanes: the filter was typed before the save.
+// One save during a live run of Lookout, after picking a service, a range
+// and an incident.
 export const RELOAD_BEFORE = shot(
-  "kanban-before",
-  "Lanes",
-  1040,
-  720,
-  "Lanes before the save: the filter field holds grid, one card matches, and the New card button is amber.",
+  "lookout-before",
+  "Lookout",
+  1440,
+  900,
+  "Lookout before the save: checkout-api is selected, the range is 6 hours, the first incident is acknowledged, and the charts are blue.",
 );
 export const RELOAD_AFTER = shot(
-  "kanban-after",
-  "Lanes",
-  1040,
-  720,
-  "Lanes after the save: the filter still holds grid and the same card shows; the button is pink and the lanes are tinted violet.",
+  "lookout-after",
+  "Lookout",
+  1440,
+  900,
+  "Lookout after the save: the same service, range and incident state, with the first region's line, the sparklines and the accent turned pink.",
 );
 
 // Drive Lumen from a host language instead of scripting it. Each sample is

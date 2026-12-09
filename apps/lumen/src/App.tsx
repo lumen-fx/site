@@ -7,6 +7,7 @@ import { Hero } from "./sections/Hero";
 import { InTheBox } from "./sections/InTheBox";
 import { Languages } from "./sections/Languages";
 import { Measured } from "./sections/Measured";
+import { Production } from "./sections/Production";
 import { ThreeFiles } from "./sections/ThreeFiles";
 
 export function App() {
@@ -35,6 +36,7 @@ export function App() {
       <main id="main">
         <span id="top" />
         <Hero />
+        <Production />
         <ThreeFiles />
         <Gallery />
         <EditLoop />
