@@ -9,8 +9,8 @@ import { fileURLToPath, URL } from "node:url";
 //
 // Anything in public/ is copied verbatim to the dist root. install.sh is placed
 // there by scripts/fetch_lumen_install.py (cloned fresh from the lumen repo) so
-// it is served at https://lumenfx.dev/install.sh. install.sh queries the
-// GitHub Releases API directly, so there is no accompanying manifest to serve.
+// it is served at https://lumenfx.dev/install.sh. install.sh finds the latest
+// release on GitHub itself, so there is no accompanying manifest to serve.
 export default defineConfig({
   plugins: [react()],
   build: {

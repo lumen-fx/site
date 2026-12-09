@@ -65,8 +65,8 @@ CANDELA_WASM_DIR=~/candela/pkg scripts/build.sh
 ```
 
 The Lumen installer behind `curl -fsSL https://lumenfx.dev/install.sh | sh`
-queries the GitHub Releases API for `lumen-fx/lumen` directly; there is
-nothing about a release to keep in sync here. Cutting a Lumen release is
+finds the latest `lumen-fx/lumen` release on GitHub itself; there is nothing
+about a release to keep in sync here. Cutting a Lumen release is
 described in the release checklist in the lumen repo.
 
 ## Deploy

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07080b" />
+    <meta name="theme-color" content="#090b10" />
     <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="preload"
@@ -13,11 +13,19 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/shots/datagrid-1x.webp"
+      imagesrcset="/shots/datagrid-1x.webp 1400w, /shots/datagrid-2x.webp 2800w"
+      imagesizes="(max-width: 1000px) 100vw, 720px"
+    />
 
-    <title>Lumen - a Rust UI framework for native desktop apps</title>
+    <title>Lumen - native desktop apps written as markup and CSS</title>
     <meta
       name="description"
-      content="Lumen is a Rust UI framework for native desktop apps. Write markup and real CSS, wire reactive signals, and hot reload as you save. Rendered on the GPU or the CPU, scripted in candela, with Rust, C++, and Python SDKs, and the same app builds to a static site."
+      content="Lumen builds native desktop apps from markup, CSS and a short script, drawn on the GPU or the CPU with no browser engine. Save a file and the running window updates. Rust, Python and C++ SDKs, and the same app builds to a static site."
     />
     <link rel="canonical" href="https://lumenfx.dev/" />
     <meta name="robots" content="index, follow" />
@@ -25,17 +33,17 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lumen" />
     <meta property="og:url" content="https://lumenfx.dev/" />
-    <meta property="og:title" content="Lumen - a Rust UI framework for native desktop apps" />
+    <meta property="og:title" content="Lumen - native desktop apps written as markup and CSS" />
     <meta
       property="og:description"
-      content="Write markup and real CSS, wire reactive signals, and hot reload as you save. GPU-rendered native desktop UI, with Rust, C++, and Python SDKs."
+      content="Markup, CSS and a short script make a native desktop app. No browser engine, no webview; the window updates as you save."
     />
 
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Lumen - a Rust UI framework for native desktop apps" />
+    <meta name="twitter:title" content="Lumen - native desktop apps written as markup and CSS" />
     <meta
       name="twitter:description"
-      content="Native desktop UI on the GPU or the CPU. Markup, real CSS, reactive signals, hot reload. Rust, C++, and Python SDKs."
+      content="Markup, CSS and a short script make a native desktop app, drawn on the GPU or the CPU. Rust, Python and C++ SDKs."
     />
 
     <script type="application/ld+json">
@@ -45,7 +53,7 @@
         "name": "Lumen",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows",
-        "description": "A Rust UI framework for native desktop apps: markup, real CSS, reactive signals, hot reload, and GPU or CPU rendering.",
+        "description": "A UI framework for native desktop apps written as markup, CSS and a short script, with hot reload and GPU or CPU rendering.",
         "url": "https://lumenfx.dev/",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }

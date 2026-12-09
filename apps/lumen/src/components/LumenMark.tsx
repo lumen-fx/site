@@ -6,7 +6,7 @@ export function LumenMark({ size = 26 }: { size?: number }) {
       src="/lumen-logo.svg"
       width={size}
       height={size}
-      alt="Lumen"
+      alt=""
       className="lumen-mark"
       decoding="async"
     />
