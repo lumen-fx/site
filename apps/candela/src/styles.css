@@ -1,25 +1,25 @@
 /*
  * The candela landing.
  *
- * Verdigris, the patina on a brass candlestick: green-black and pale jade in
- * the dark scheme, mint paper and ink in the light one, and one green accent
- * for whatever you can act on and for candela itself in the benchmarks. Code
- * always sits on a dark surface, the way it does in a terminal, so its colours
- * and candela's own error colours read the same in both schemes. Departure Mono labels things; Public Sans carries the prose.
+ * Plum for the page and anything you can act on, and the flame's orange for
+ * the mark and for candela's own numbers in the benchmarks. Code always sits
+ * on a dark surface, the way it does in a terminal, so its colours and
+ * candela's own error colours read the same in both schemes. Space Grotesk
+ * carries headings and prose; JetBrains Mono carries code and labels.
  */
 
 @font-face {
-  font-family: "Departure Mono";
-  src: url("/fonts/departure-mono.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Public Sans";
-  src: url("/fonts/public-sans-latin.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800;
   font-style: normal;
   font-display: swap;
 }
@@ -27,43 +27,49 @@
 :root {
   color-scheme: dark light;
 
-  --label: "Departure Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --code: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
-  --prose: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --prose: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: var(--prose);
+  --code: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --label: var(--code);
 
-  /* Verdigris: the green patina on a brass candlestick. */
-  --bg: #0b1211;
-  --bg-2: #111a19;
-  --line: #1f2c2a;
-  --fg: #e4efec;
-  --dim: #a6b8b4;
-  --faint: #8a9e99;
-  --accent: #2ed3a3;
-  --accent-hi: #7af0c8;
-  --focus: #7af0c8;
-  --accent-ink: #4fe0b5;
-  --on-accent: #04140f;
-  --glow: rgba(46, 211, 163, 0.12);
-  --shadow: rgba(46, 211, 163, 0.28);
-  --select: rgba(122, 240, 200, 0.28);
-  --muted-bar: #3e4a48;
+  /* Plum, with the flame's orange kept for the mark and for candela's own
+     numbers in the benchmarks. */
+  --bg: #150c14;
+  --bg-2: #1d121c;
+  --line: #33212f;
+  --fg: #f3e9f0;
+  --dim: #bfa9b9;
+  --faint: #a08c9b;
+  --accent: #c86bd8;
+  --accent-hi: #e8a6f2;
+  --accent-hover: #da8ae8;
+  --accent-ink: #da8ae8;
+  --on-accent: #1a0619;
+  --code-accent: #e8a6f2;
+  --focus: #e8a6f2;
+  --glow: rgba(200, 107, 216, 0.13);
+  --shadow: rgba(200, 107, 216, 0.28);
+  --select: rgba(232, 166, 242, 0.28);
+  --muted-bar: #4d3f4a;
+  --ours: #ff7a33;
+  --ours-ink: #ff8a4c;
 
   /* Code surfaces are dark in both schemes. */
-  --code-bg: #070d0c;
-  --code-bar: #0e1716;
-  --code-line: #1c2826;
-  --code-fg: #e4efec;
-  --code-dim: #93a8a3;
-  --out-bg: #050a09;
+  --code-bg: #0c070b;
+  --code-bar: #160e15;
+  --code-line: #2a1b27;
+  --code-fg: #f3e9f0;
+  --code-dim: #ab97a6;
+  --out-bg: #090509;
 
-  --tok-comment: #6f8782;
-  --tok-string: #e6c27a;
-  --tok-number: #f0a37a;
-  --tok-keyword: #2ed3a3;
-  --tok-literal: #7af0c8;
-  --tok-type: #9cc7e0;
-  --tok-fn: #f2fbf8;
+  --tok-comment: #a08c9b;
+  --tok-string: #e8c47a;
+  --tok-number: #ffa36b;
+  --tok-keyword: #da8ae8;
+  --tok-literal: #f2b6f7;
+  --tok-type: #8fd3c8;
+  --tok-fn: #fbf4f9;
 
   /* candela's own report colours, on the dark code surface. */
   --ansi-red: #ff6b6b;
@@ -79,18 +85,21 @@
 
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f3f7f5;
-    --bg-2: #e7efec;
-    --line: #cfdcd8;
-    --fg: #0f1c19;
-    --dim: #3f524d;
-    --faint: #566a65;
-    --accent: #12a27b;
-    --accent-ink: #0a6e53;
-    --focus: #0a6e53;
-    --on-accent: #02140e;
-    --glow: rgba(18, 162, 123, 0.1);
-    --muted-bar: #b3c0bc;
+    --bg: #faf5f9;
+    --bg-2: #f2e8f0;
+    --line: #e3d1df;
+    --fg: #220f1e;
+    --dim: #57404f;
+    --faint: #6d5666;
+    --accent: #9b2fae;
+    --accent-hover: #82219a;
+    --accent-ink: #82219a;
+    --on-accent: #ffffff;
+    --focus: #82219a;
+    --glow: rgba(155, 47, 174, 0.08);
+    --muted-bar: #cdbdc9;
+    --ours: #e8590c;
+    --ours-ink: #b4410a;
   }
 }
 
@@ -151,7 +160,7 @@ a:hover {
 .code-block :focus-visible,
 .report :focus-visible,
 .install__line :focus-visible {
-  outline-color: #7af0c8;
+  outline-color: var(--code-accent);
 }
 
 :focus-visible {
@@ -163,6 +172,7 @@ h1,
 h2,
 h3 {
   margin: 0;
+  font-family: var(--display);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -175,8 +185,11 @@ p {
 
 code,
 kbd,
-pre {
+pre,
+textarea {
   font-family: var(--code);
+  /* Show => and != as typed, not as joined glyphs. */
+  font-variant-ligatures: none;
   font-size: 0.9em;
 }
 
@@ -255,7 +268,7 @@ kbd {
   color: var(--on-accent);
 }
 .btn--accent:hover {
-  background: var(--accent-hi);
+  background: var(--accent-hover);
 }
 .btn--accent:disabled {
   opacity: 0.5;
@@ -411,7 +424,7 @@ main {
 }
 .install__prompt {
   margin-right: 0.6em;
-  color: var(--accent);
+  color: var(--code-accent);
   user-select: none;
 }
 .install__copy {
@@ -425,7 +438,7 @@ main {
   cursor: pointer;
 }
 .install__copy:hover {
-  color: var(--accent-hi);
+  color: var(--code-accent);
 }
 .install__note {
   margin-top: 0.6rem;
@@ -469,7 +482,7 @@ main {
   color: var(--code-fg);
 }
 .pg__tab[aria-selected="true"] {
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--code-accent);
   color: var(--code-fg);
 }
 .pg__file {
@@ -482,7 +495,7 @@ main {
 }
 .pg__edited {
   margin-left: 0.6em;
-  color: var(--accent-hi);
+  color: var(--code-accent);
 }
 .pg__state {
   text-align: right;
@@ -507,7 +520,7 @@ main {
 }
 .pg__docs {
   margin-left: auto;
-  color: var(--accent-hi);
+  color: var(--code-accent);
   font-size: 0.86rem;
 }
 .pg__out {
@@ -561,7 +574,7 @@ main {
   overflow: hidden;
   background: transparent;
   color: transparent;
-  caret-color: var(--accent-hi);
+  caret-color: var(--code-accent);
   outline: none;
 }
 .editor__input::selection {
@@ -569,7 +582,7 @@ main {
   color: transparent;
 }
 .editor:focus-within {
-  box-shadow: inset 0 0 0 1px var(--accent);
+  box-shadow: inset 0 0 0 1px var(--code-accent);
 }
 
 .code-block__bar,
@@ -709,7 +722,7 @@ main {
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 .vs__figure {
-  color: var(--accent-ink);
+  color: var(--ours-ink);
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -737,7 +750,7 @@ main {
   font-size: 0.95rem;
 }
 .duel__ours {
-  color: var(--accent-ink);
+  color: var(--ours-ink);
   font-weight: 700;
 }
 .duel__theirs {
@@ -771,7 +784,7 @@ main {
 }
 .duel__margin {
   flex: 0 0 auto;
-  color: var(--accent-ink);
+  color: var(--ours-ink);
   font-weight: 700;
   font-size: 1.05rem;
   white-space: nowrap;
@@ -794,7 +807,7 @@ main {
   border-radius: 2px;
 }
 .duel__bar--ours {
-  background: var(--accent);
+  background: var(--ours);
 }
 .duel__bar--theirs {
   background: var(--muted-bar);
