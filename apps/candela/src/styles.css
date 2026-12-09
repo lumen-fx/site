@@ -59,11 +59,8 @@
   --tok-type: #a9bdb0;
   --tok-fn: #f4ede4;
 
-  --bench-0: #f16529;
-  --bench-1: #ffb347;
-  --bench-2: #7f9cc2;
-  --bench-3: #8a9a8c;
-  --bench-4: #6f7f71;
+
+  --muted-bar: #5d534c;
 
   --radius: 6px;
   --wrap: 1200px;
@@ -80,9 +77,8 @@
     --faint: #6b5e53;
     --flame: #e0561c;
     --flame-ink: #ad3a0b;
+    --muted-bar: #b5a899;
     --glow: rgba(241, 101, 41, 0.12);
-    --bench-3: #6f8573;
-    --bench-4: #55655a;
   }
 }
 
@@ -662,99 +658,137 @@ main {
   }
 }
 
-/* ---- Fast: the benchmark chart ------------------------------------------ */
+/* ---- Fast: head-to-head benchmark comparisons --------------------------- */
 
-.bench {
-  margin: 0;
-}
-.bench__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-  font: 400 0.8rem/1.2 var(--label);
-  color: var(--dim);
-}
-.bench__key::before {
-  content: "";
-  display: inline-block;
-  width: 0.8rem;
-  height: 0.8rem;
-  margin-right: 0.45rem;
-  border-radius: 2px;
-  vertical-align: -0.1rem;
-}
-.bench__table {
-  display: block;
-  width: 100%;
-  border-collapse: collapse;
-}
-.bench__table tbody {
+/* The three headline figures; each one also picks the comparison below. */
+.vs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.vs__card {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  padding: 1rem 1.1rem 1.1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.bench__row {
-  box-shadow: 0 0 0 0.5px var(--line);
+.vs__card:hover {
+  border-color: var(--dim);
+}
+.vs__card[aria-pressed="true"] {
+  border-color: var(--flame);
+  background: var(--glow);
+  box-shadow: inset 0 0 0 1px var(--flame);
+}
+.vs__figure {
+  color: var(--flame-ink);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.vs__rival {
+  font-weight: 600;
+}
+.vs__how,
+.vs__record {
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+.vs__how {
+  font-family: var(--label);
+  font-size: 0.75rem;
+}
+
+.duel {
+  margin: 0;
+}
+.duel__title {
+  margin-bottom: 0.9rem;
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+.duel__ours {
+  color: var(--flame-ink);
+  font-weight: 700;
+}
+.duel__theirs {
+  font-weight: 600;
+  color: var(--fg);
+}
+.duel__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 33rem), 1fr));
+  gap: 0 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.duel__row {
   display: grid;
   gap: 0.3rem;
-  align-content: start;
-  padding: 0.95rem 1rem 1.05rem;
-  background: var(--bg);
+  padding: 0.85rem 0 0.95rem;
+  border-top: 1px solid var(--line);
 }
-.bench__name {
-  margin-bottom: 0.35rem;
-  font: 600 0.92rem/1.3 var(--prose);
-  text-align: left;
+.duel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.15rem;
 }
-.bench__cell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 4.6rem;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0;
+.duel__name {
+  font-size: 0.92rem;
+  font-weight: 600;
 }
-.bench__bar {
-  display: block;
-  height: 0.6rem;
-  border-radius: 2px;
-}
-.bench__value {
-  color: var(--dim);
-  font: 400 0.75rem/1 var(--label);
-  text-align: right;
+.duel__margin {
+  flex: 0 0 auto;
+  color: var(--flame-ink);
+  font-weight: 700;
+  font-size: 1.05rem;
   white-space: nowrap;
 }
-.bench__key--0::before,
-.bench__cell--0 .bench__bar {
-  background: var(--bench-0);
+.duel__margin--lost {
+  color: var(--dim);
+  font-weight: 600;
 }
-.bench__key--1::before,
-.bench__cell--1 .bench__bar {
-  background: var(--bench-1);
+/* A bar and its label on one line; the bar gets what the label leaves. */
+.duel__line {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 1.1rem;
 }
-.bench__key--2::before,
-.bench__cell--2 .bench__bar {
-  background: var(--bench-2);
+.duel__bar {
+  flex: 0 0 auto;
+  width: calc((100% - 11.5rem) * var(--share));
+  height: 0.85rem;
+  border-radius: 2px;
 }
-.bench__key--3::before,
-.bench__cell--3 .bench__bar {
-  background: var(--bench-3);
+.duel__bar--ours {
+  background: var(--flame);
 }
-.bench__key--4::before,
-.bench__cell--4 .bench__bar {
-  background: var(--bench-4);
+.duel__bar--theirs {
+  background: var(--muted-bar);
 }
-.bench__cell--0 .bench__value,
-.bench__cell--1 .bench__value {
+.duel__label {
+  color: var(--faint);
+  font: 400 0.75rem/1 var(--label);
+  white-space: nowrap;
+}
+.duel__label--ours {
   color: var(--fg);
 }
 .bench__cap {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   max-width: 52rem;
   color: var(--faint);
   font-size: 0.86rem;
