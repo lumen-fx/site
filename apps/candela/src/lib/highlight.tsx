@@ -25,10 +25,11 @@ interface Token {
 const KEYWORDS = new Set([
   "fn", "let", "return", "if", "else", "match", "for", "in", "while", "loop",
   "break", "continue", "struct", "enum", "impl", "import", "as", "host",
-  "dylib", "try", "catch", "throw", "self",
+  "dylib", "try", "catch", "throw", "self", "is", "export", "use", "mut",
+  "pub",
 ]);
 
-const LITERALS = new Set(["true", "false", "None", "Some"]);
+const LITERALS = new Set(["true", "false", "None", "Some", "Ok", "Err"]);
 
 const TYPES = new Set(["int", "float", "bool", "string", "any", "void"]);
 
@@ -51,6 +52,16 @@ function tokenize(src: string): Token[] {
       let j = i + 2;
       while (j < n && src[j] !== "\n") j++;
       push(src.slice(i, j), "comment");
+      i = j;
+      continue;
+    }
+
+    // A Rust raw string, r#"..."#, as the embedding samples use to hold a
+    // script. It ends at the first "# and may hold quotes of its own.
+    if (c === "r" && src[i + 1] === "#" && src[i + 2] === '"') {
+      const end = src.indexOf('"#', i + 3);
+      const j = end < 0 ? n : end + 2;
+      push(src.slice(i, j), "string");
       i = j;
       continue;
     }

@@ -138,7 +138,7 @@ jobs:
       - name: Package candela install.sh
         run: uv run python scripts/fetch_candela_install.py
 
-      # The prompt on that landing runs candela in the browser. The runtime it
+      # The playground on that landing runs candela in the browser. The runtime it
       # loads is the web asset from a candela release, so the page and the
       # toolchain a visitor installs come from one source at one version.
       # GITHUB_TOKEN only raises the API rate limit for reading the release.

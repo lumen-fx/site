@@ -19,9 +19,11 @@ breaking change.
 The landings are React (Vite, TypeScript). The docs use
 [Zensical](https://zensical.org). Everything builds to static files.
 
-The Candela landing runs candela in the browser: its prompt loads the runtime
-compiled to WebAssembly and published as a release asset, so a visitor can try
-the language before installing it.
+The Candela landing runs candela in the browser: its playground loads the
+runtime compiled to WebAssembly and published as a release asset, so a visitor
+can edit and run the language before installing it. Every sample on the page
+is read from the candela docs, and the output shown beside it is what that
+runtime printed when the site was built.
 
 ## Build
 
@@ -53,7 +55,7 @@ LUMEN_DOCS_SRC=~/Lumen/docs scripts/build.sh
 landings is fetched from the matching product repo's `main`, so an installer
 fix ships without waiting for a release, and is never committed here.
 
-The candela runtime the prompt loads is fetched the same way, from the `web`
+The candela runtime the playground loads is fetched the same way, from the `web`
 asset of a candela release. Set `CANDELA_WASM_TAG` to take it from a particular
 release, or `CANDELA_WASM_DIR` to use a local `wasm-pack build --target web`
 output directory instead:

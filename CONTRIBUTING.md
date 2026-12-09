@@ -28,7 +28,7 @@ The docs build clones each product at its latest release, like CI. Set
 `scripts/prebuild.py` lists the variables that point at sources.
 
 The Candela landing also needs candela compiled to WebAssembly, which its
-prompt runs. `scripts/fetch_candela_wasm.py` takes it from a candela release;
+playground runs. `scripts/fetch_candela_wasm.py` takes it from a candela release;
 to build against a local candela instead, run `wasm-pack build --target web` in
 that checkout and point the site at the result:
 
@@ -37,8 +37,12 @@ CANDELA_WASM_DIR=~/candela/pkg scripts/build.sh
 ```
 
 Code samples on both landings are read out of the product repos by
-`scripts/fetch_examples.py`, and every Candela sample has to be a whole program
-that compiles with no `import`, because the browser build has no file system.
+`scripts/fetch_examples.py`, and every Candela sample the playground runs has
+to be a whole program that compiles in the browser build, which has no file
+system: no `import` beyond the standard library modules it carries. The
+Candela build (`npm run build` in `apps/candela`) runs those samples through
+the fetched runtime with `apps/candela/scripts/run-examples.mjs`, writes what
+they printed to `src/generated/outputs.ts`, and fails if one stops compiling.
 Edit the sample where it lives; the generated modules here are outputs.
 
 ## Pull requests

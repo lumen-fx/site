@@ -11,6 +11,8 @@ Three source shapes are supported:
   fenced block    the first fenced code block under a heading in a markdown
                   file, or the first fenced block in a Rust doc comment
   doc comment     the first fenced block in a Rust `///` comment
+  table           the first markdown table under a heading, as a list of rows
+  paragraph       the first paragraph that starts with given text
 
 An example may come from a repo other than the landing's own: each `lumenc new`
 template is its own repo under lumen-fx, and the Lumen landing shows the counter
@@ -63,8 +65,10 @@ TEMPLATE_REV = os.environ.get("TEMPLATE_REV", "main")
 #   path      the source file, relative to that repo's root
 #   doc       a documentation page, relative to that product's docs_dir; use
 #             this instead of path so a product can move its markdown
-#   kind      "file" (verbatim), "fence" (markdown), or "rustdoc"
-#   after     for "fence": the heading line the block must follow
+#   kind      "file" (verbatim), "fence" (markdown), "rustdoc", "table"
+#             (markdown, emitted as an array of rows of cells) or "paragraph"
+#   after     for "fence" and "table": the heading line the block must follow
+#   starts    for "paragraph": the text the paragraph begins with
 #   repo      optional: a template repo to read from instead of the landing's
 #             own product repo
 LUMEN_EXAMPLES = [
@@ -93,40 +97,66 @@ LUMEN_EXAMPLES = [
     },
 ]
 
-# The Candela landing runs its samples in the browser, so every one of these has
-# to be a whole program that compiles: a `fn main`, and no `import`, because the
-# WebAssembly build has no file system to import from. They are the language
-# documentation's own examples, so the page and the docs cannot drift apart.
+# The Candela landing runs its samples in the browser, so every runnable one has
+# to be a whole program that compiles: a `fn main`, and no `import` of a module
+# the WebAssembly build does not carry, because it has no file system to import
+# from. They are the language documentation's own examples, so the page and the
+# docs cannot drift apart. apps/candela/scripts/run-examples.mjs runs them
+# through the release runtime at build time and fails if one stops compiling.
+#
+# The Rust and dylib samples are shown, not run. The benchmark table and the
+# sentence saying where it was measured come from BENCHMARKS.md, so the chart
+# on the page is the table in the repository.
 CANDELA_EXAMPLES = [
+    {"const": "TASTE", "doc": "index.md", "kind": "fence", "after": "## A taste"},
     {
-        "const": "TOUR_METHODS",
-        "doc": "language/methods.md",
+        "const": "PATTERNS",
+        "doc": "language/control-flow.md",
         "kind": "fence",
-        "after": "## impl blocks",
+        "after": "### Patterns",
     },
     {
-        "const": "TOUR_ENUMS",
-        "doc": "language/enums.md",
+        "const": "ERRORS_AS_VALUES",
+        "doc": "language/error-handling.md",
         "kind": "fence",
-        "after": "## Matching",
+        "after": "### Passing a failure on",
     },
     {
-        "const": "TOUR_FUNCTIONS",
+        "const": "GENERICS",
+        "doc": "language/generics.md",
+        "kind": "fence",
+        "after": "## Generic functions",
+    },
+    {
+        "const": "FUNCTIONS",
         "doc": "language/functions.md",
         "kind": "fence",
         "after": "## Functions as arguments",
     },
     {
-        "const": "TOUR_MAPS",
-        "doc": "language/collections.md",
+        "const": "HELLO",
+        "doc": "getting-started/hello-world.md",
         "kind": "fence",
-        "after": "## Maps",
+        "after": "## A little further",
     },
     {
-        "const": "TOUR_GENERICS",
-        "doc": "language/generics.md",
+        "const": "EMBED_RUST",
+        "doc": "integration/embedding.md",
         "kind": "fence",
-        "after": "# Generics",
+        "after": "## A whole program",
+    },
+    {
+        "const": "DYLIB",
+        "doc": "integration/c-libraries.md",
+        "kind": "fence",
+        "after": "## Declaring a library",
+    },
+    {"const": "BENCH_TABLE", "path": "BENCHMARKS.md", "kind": "table", "after": "## Results"},
+    {
+        "const": "BENCH_SETUP",
+        "path": "BENCHMARKS.md",
+        "kind": "paragraph",
+        "starts": "Measured on",
     },
 ]
 
@@ -178,7 +208,7 @@ def source_label(spec: dict, rel: Path) -> str:
     return str(rel)
 
 
-def read_source(root: Path, spec: dict, rel: Path, label: str) -> str:
+def read_source(root: Path, spec: dict, rel: Path, label: str) -> str | list[list[str]]:
     src = root / rel
     if not src.is_file():
         sys.exit(f"error: {label}: {rel} not found; the example moved or was deleted")
@@ -190,6 +220,10 @@ def read_source(root: Path, spec: dict, rel: Path, label: str) -> str:
         return extract_fence(text, spec["after"], str(rel), label)
     if spec["kind"] == "rustdoc":
         return extract_rustdoc(text, str(rel), label)
+    if spec["kind"] == "table":
+        return extract_table(text, spec["after"], str(rel), label)
+    if spec["kind"] == "paragraph":
+        return extract_paragraph(text, spec["starts"], str(rel), label)
     sys.exit(f"error: {label}: unknown source kind {spec['kind']!r}")
 
 
@@ -212,6 +246,39 @@ def extract_fence(text: str, after: str, path: str, label: str) -> str:
         if inside:
             body.append(line)
     sys.exit(f"error: {label}: no closing code fence after {after!r} in {path}")
+
+
+def extract_table(text: str, after: str, path: str, label: str) -> list[list[str]]:
+    """The first markdown table following the `after` heading, header row
+    first, with the separator row dropped and each cell stripped."""
+    lines = text.splitlines()
+    try:
+        start = next(i for i, ln in enumerate(lines) if ln.strip() == after)
+    except StopIteration:
+        sys.exit(f"error: {label}: heading {after!r} not found in {path}")
+
+    rows: list[list[str]] = []
+    for line in lines[start + 1 :]:
+        stripped = line.strip()
+        if stripped.startswith("|"):
+            cells = [c.strip() for c in stripped.strip("|").split("|")]
+            if not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                rows.append(cells)
+        elif rows:
+            break
+        elif stripped.startswith("#"):
+            break
+    if len(rows) < 2:
+        sys.exit(f"error: {label}: no table after {after!r} in {path}")
+    return rows
+
+
+def extract_paragraph(text: str, starts: str, path: str, label: str) -> str:
+    """The first paragraph beginning with `starts`, joined onto one line."""
+    for block in re.split(r"\n\s*\n", text):
+        if block.lstrip().startswith(starts):
+            return " ".join(ln.strip() for ln in block.strip().splitlines())
+    sys.exit(f"error: {label}: no paragraph starting {starts!r} in {path}")
 
 
 def extract_rustdoc(text: str, path: str, label: str) -> str:
@@ -237,7 +304,7 @@ def extract_rustdoc(text: str, path: str, label: str) -> str:
     sys.exit(f"error: {label}: no doc-comment code fence found in {path}")
 
 
-def emit(out: Path, label: str, rev: str, entries: list[tuple[str, str, str]]) -> None:
+def emit(out: Path, label: str, rev: str, entries: list[tuple[str, str, object]]) -> None:
     """Write the generated module. `entries` is (const, path, code)."""
     parts = [
         "// Generated by scripts/fetch_examples.py. Do not edit.\n",
