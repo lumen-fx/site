@@ -1,11 +1,11 @@
 /*
  * The candela landing.
  *
- * A candela is the light of one candle, so the page is lit warm: soot and wax
- * in the dark scheme, paper and ink in the light one, and flame for whatever
- * you can act on. Code always sits on a dark surface, the way it does in a
- * terminal, so its colours and candela's own error colours read the same in
- * both schemes. Departure Mono labels things; Public Sans carries the prose.
+ * Verdigris, the patina on a brass candlestick: green-black and pale jade in
+ * the dark scheme, mint paper and ink in the light one, and one green accent
+ * for whatever you can act on and for candela itself in the benchmarks. Code
+ * always sits on a dark surface, the way it does in a terminal, so its colours
+ * and candela's own error colours read the same in both schemes. Departure Mono labels things; Public Sans carries the prose.
  */
 
 @font-face {
@@ -32,35 +32,45 @@
     "Liberation Mono", monospace;
   --prose: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --bg: #14100e;
-  --bg-2: #1b1613;
-  --line: #2f2621;
-  --fg: #efe7dc;
-  --dim: #b8ab9d;
-  --faint: #998b7e;
-  --flame: #f16529;
-  --flame-hot: #ffb347;
-  --flame-ink: #ff8a52;
-  --on-flame: #1a0d07;
-  --glow: rgba(241, 101, 41, 0.14);
+  /* Verdigris: the green patina on a brass candlestick. */
+  --bg: #0b1211;
+  --bg-2: #111a19;
+  --line: #1f2c2a;
+  --fg: #e4efec;
+  --dim: #a6b8b4;
+  --faint: #8a9e99;
+  --accent: #2ed3a3;
+  --accent-hi: #7af0c8;
+  --focus: #7af0c8;
+  --accent-ink: #4fe0b5;
+  --on-accent: #04140f;
+  --glow: rgba(46, 211, 163, 0.12);
+  --shadow: rgba(46, 211, 163, 0.28);
+  --select: rgba(122, 240, 200, 0.28);
+  --muted-bar: #3e4a48;
 
   /* Code surfaces are dark in both schemes. */
-  --code-bg: #0e0a09;
-  --code-bar: #17120f;
-  --code-line: #2a221e;
-  --code-fg: #efe7dc;
-  --code-dim: #a59789;
+  --code-bg: #070d0c;
+  --code-bar: #0e1716;
+  --code-line: #1c2826;
+  --code-fg: #e4efec;
+  --code-dim: #93a8a3;
+  --out-bg: #050a09;
 
-  --tok-comment: #8d8074;
-  --tok-string: #d9b169;
-  --tok-number: #e99a6c;
-  --tok-keyword: #f27a45;
-  --tok-literal: #ffb347;
-  --tok-type: #a9bdb0;
-  --tok-fn: #f4ede4;
+  --tok-comment: #6f8782;
+  --tok-string: #e6c27a;
+  --tok-number: #f0a37a;
+  --tok-keyword: #2ed3a3;
+  --tok-literal: #7af0c8;
+  --tok-type: #9cc7e0;
+  --tok-fn: #f2fbf8;
 
-
-  --muted-bar: #5d534c;
+  /* candela's own report colours, on the dark code surface. */
+  --ansi-red: #ff6b6b;
+  --ansi-green: #9fd68b;
+  --ansi-yellow: #f0c674;
+  --ansi-blue: #8fb8e8;
+  --ansi-cyan: #86ccc4;
 
   --radius: 6px;
   --wrap: 1200px;
@@ -69,16 +79,18 @@
 
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f8f3ec;
-    --bg-2: #f0e8dd;
-    --line: #ddd0c0;
-    --fg: #1d1613;
-    --dim: #54483f;
-    --faint: #6b5e53;
-    --flame: #e0561c;
-    --flame-ink: #ad3a0b;
-    --muted-bar: #b5a899;
-    --glow: rgba(241, 101, 41, 0.12);
+    --bg: #f3f7f5;
+    --bg-2: #e7efec;
+    --line: #cfdcd8;
+    --fg: #0f1c19;
+    --dim: #3f524d;
+    --faint: #566a65;
+    --accent: #12a27b;
+    --accent-ink: #0a6e53;
+    --focus: #0a6e53;
+    --on-accent: #02140e;
+    --glow: rgba(18, 162, 123, 0.1);
+    --muted-bar: #b3c0bc;
   }
 }
 
@@ -126,7 +138,7 @@ body {
 }
 
 a {
-  color: var(--flame-ink);
+  color: var(--accent-ink);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
 }
@@ -134,8 +146,16 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+/* Inside the dark code surfaces the ring stays light in both schemes. */
+.pg :focus-visible,
+.code-block :focus-visible,
+.report :focus-visible,
+.install__line :focus-visible {
+  outline-color: #7af0c8;
+}
+
 :focus-visible {
-  outline: 2px solid var(--flame-hot);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -192,8 +212,8 @@ kbd {
   top: -3rem;
   z-index: 10;
   padding: 0.5rem 0.75rem;
-  background: var(--flame);
-  color: var(--on-flame);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .skip:focus {
   top: 1rem;
@@ -204,7 +224,7 @@ kbd {
   gap: 0.6em;
   align-items: baseline;
   margin-bottom: 0.9rem;
-  color: var(--flame-ink);
+  color: var(--accent-ink);
   font: 400 0.8rem/1.2 var(--label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -230,14 +250,14 @@ kbd {
   text-decoration: none;
   cursor: pointer;
 }
-.btn--flame {
-  background: var(--flame);
-  color: var(--on-flame);
+.btn--accent {
+  background: var(--accent);
+  color: var(--on-accent);
 }
-.btn--flame:hover {
-  background: var(--flame-hot);
+.btn--accent:hover {
+  background: var(--accent-hi);
 }
-.btn--flame:disabled {
+.btn--accent:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -391,7 +411,7 @@ main {
 }
 .install__prompt {
   margin-right: 0.6em;
-  color: var(--flame);
+  color: var(--accent);
   user-select: none;
 }
 .install__copy {
@@ -405,7 +425,7 @@ main {
   cursor: pointer;
 }
 .install__copy:hover {
-  color: var(--flame-hot);
+  color: var(--accent-hi);
 }
 .install__note {
   margin-top: 0.6rem;
@@ -426,7 +446,7 @@ main {
 }
 
 .pg {
-  box-shadow: 0 1.5rem 4rem -2rem rgba(241, 101, 41, 0.35);
+  box-shadow: 0 1.5rem 4rem -2rem var(--shadow);
 }
 
 .pg__tabs {
@@ -449,7 +469,7 @@ main {
   color: var(--code-fg);
 }
 .pg__tab[aria-selected="true"] {
-  border-bottom-color: var(--flame);
+  border-bottom-color: var(--accent);
   color: var(--code-fg);
 }
 .pg__file {
@@ -462,7 +482,7 @@ main {
 }
 .pg__edited {
   margin-left: 0.6em;
-  color: var(--flame-hot);
+  color: var(--accent-hi);
 }
 .pg__state {
   text-align: right;
@@ -487,17 +507,17 @@ main {
 }
 .pg__docs {
   margin-left: auto;
-  color: var(--flame-hot);
+  color: var(--accent-hi);
   font-size: 0.86rem;
 }
 .pg__out {
   min-height: 7.5rem;
   padding: 0.8rem 1rem 1rem;
   border-top: 1px solid var(--code-line);
-  background: #0a0706;
+  background: var(--out-bg);
 }
 .pg__out--failed {
-  box-shadow: inset 3px 0 0 #ff7a5c;
+  box-shadow: inset 3px 0 0 var(--ansi-red);
 }
 .pg__out-label {
   color: var(--code-dim);
@@ -541,15 +561,15 @@ main {
   overflow: hidden;
   background: transparent;
   color: transparent;
-  caret-color: var(--flame-hot);
+  caret-color: var(--accent-hi);
   outline: none;
 }
 .editor__input::selection {
-  background: rgba(255, 179, 71, 0.3);
+  background: var(--select);
   color: transparent;
 }
 .editor:focus-within {
-  box-shadow: inset 0 0 0 1px var(--flame);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .code-block__bar,
@@ -618,22 +638,22 @@ main {
 
 /* candela's own error colours, kept as it prints them. */
 .ansi-red {
-  color: #ff7a5c;
+  color: var(--ansi-red);
 }
 .ansi-green {
-  color: #9fd68b;
+  color: var(--ansi-green);
 }
 .ansi-yellow {
-  color: var(--flame-hot);
+  color: var(--ansi-yellow);
 }
 .ansi-blue {
-  color: #8fb8e8;
+  color: var(--ansi-blue);
 }
 .ansi-cyan {
-  color: #86ccc4;
+  color: var(--ansi-cyan);
 }
 .ansi-dim {
-  color: #8d8074;
+  color: var(--tok-comment);
 }
 .ansi-fg {
   color: var(--code-dim);
@@ -684,12 +704,12 @@ main {
   border-color: var(--dim);
 }
 .vs__card[aria-pressed="true"] {
-  border-color: var(--flame);
+  border-color: var(--accent);
   background: var(--glow);
-  box-shadow: inset 0 0 0 1px var(--flame);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .vs__figure {
-  color: var(--flame-ink);
+  color: var(--accent-ink);
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -717,7 +737,7 @@ main {
   font-size: 0.95rem;
 }
 .duel__ours {
-  color: var(--flame-ink);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 .duel__theirs {
@@ -751,7 +771,7 @@ main {
 }
 .duel__margin {
   flex: 0 0 auto;
-  color: var(--flame-ink);
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: 1.05rem;
   white-space: nowrap;
@@ -774,7 +794,7 @@ main {
   border-radius: 2px;
 }
 .duel__bar--ours {
-  background: var(--flame);
+  background: var(--accent);
 }
 .duel__bar--theirs {
   background: var(--muted-bar);
@@ -824,8 +844,8 @@ main {
   background: transparent;
 }
 .flow__step--hot {
-  border-color: var(--flame);
-  box-shadow: 0 0 2.5rem -1rem var(--flame);
+  border-color: var(--accent);
+  box-shadow: 0 0 2.5rem -1rem var(--accent);
 }
 .flow__tag {
   color: var(--faint);
@@ -854,8 +874,8 @@ main {
   bottom: -1.85rem;
   width: 0.7rem;
   height: 0.7rem;
-  border-right: 2px solid var(--flame);
-  border-bottom: 2px solid var(--flame);
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
   transform: rotate(45deg);
 }
 .flow__step:not(:last-child)::before {
@@ -865,7 +885,7 @@ main {
   bottom: -2rem;
   width: 2px;
   height: 1.9rem;
-  background: var(--flame);
+  background: var(--accent);
   opacity: 0.5;
 }
 @media (min-width: 900px) {
@@ -934,7 +954,7 @@ main {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--flame-ink);
+  color: var(--accent-ink);
   font-size: 0.95rem;
   font-weight: 600;
 }

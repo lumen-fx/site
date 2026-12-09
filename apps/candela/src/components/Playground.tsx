@@ -218,13 +218,13 @@ export const Playground = forwardRef<PlaygroundHandle>(function Playground(_, re
 
         <div className="pg__actions">
           {busy && load === "ready" ? (
-            <button type="button" className="btn btn--flame" onClick={stop}>
+            <button type="button" className="btn btn--accent" onClick={stop}>
               Stop
             </button>
           ) : (
             <button
               type="button"
-              className="btn btn--flame"
+              className="btn btn--accent"
               onClick={() => void run()}
               onPointerEnter={() => void warm()}
               disabled={load === "unavailable" || busy}
