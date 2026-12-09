@@ -1,51 +1,47 @@
-import { ExplodedDemo } from "./components/ExplodedDemo";
 import { LumenMark } from "./components/LumenMark";
-import { PrismCanvas } from "./components/PrismCanvas";
-import { SpectrumRail } from "./components/SpectrumRail";
 import { CANDELA_URL, DOCS_URL, REPO_URL } from "./data";
-import { Hosts } from "./stations/Hosts";
-import { Install } from "./stations/Install";
-import { Markup } from "./stations/Markup";
-import { Measured } from "./stations/Measured";
-import { Reload } from "./stations/Reload";
-import { Signals } from "./stations/Signals";
-import { Source } from "./stations/Source";
-import { Styles } from "./stations/Styles";
+import { EditLoop } from "./sections/EditLoop";
+import { Gallery } from "./sections/Gallery";
+import { GetStarted } from "./sections/GetStarted";
+import { Hero } from "./sections/Hero";
+import { InTheBox } from "./sections/InTheBox";
+import { Languages } from "./sections/Languages";
+import { Measured } from "./sections/Measured";
+import { ThreeFiles } from "./sections/ThreeFiles";
 
 export function App() {
   return (
     <>
-      <a className="skip" href="#station-install">
-        Skip to the install station
+      <a className="skip" href="#main">
+        Skip to content
       </a>
-
-      <PrismCanvas />
-
       <header className="topbar">
-        <a className="topbar__brand" href="#station-source">
-          <LumenMark size={20} />
+        <a className="topbar__brand" href="#top" aria-label="Lumen, back to top">
+          <LumenMark size={22} />
           <span>Lumen</span>
         </a>
-        <nav className="topbar__links" aria-label="Elsewhere">
+        <nav className="topbar__links" aria-label="Site">
+          <a href="#apps" className="topbar__wide">
+            Apps
+          </a>
+          <a href="#start" className="topbar__wide">
+            Install
+          </a>
           <a href={DOCS_URL}>Docs</a>
           <a href={CANDELA_URL}>candela</a>
           <a href={REPO_URL}>GitHub</a>
         </nav>
       </header>
-
-      <SpectrumRail />
-
-      <main>
-        <Source />
-        <ExplodedDemo>
-          <Markup />
-          <Styles />
-          <Signals />
-        </ExplodedDemo>
-        <Reload />
-        <Hosts />
+      <main id="main">
+        <span id="top" />
+        <Hero />
+        <ThreeFiles />
+        <Gallery />
+        <EditLoop />
+        <Languages />
+        <InTheBox />
         <Measured />
-        <Install />
+        <GetStarted />
       </main>
     </>
   );

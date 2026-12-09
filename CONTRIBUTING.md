@@ -45,6 +45,16 @@ the fetched runtime with `apps/candela/scripts/run-examples.mjs`, writes what
 they printed to `src/generated/outputs.ts`, and fails if one stops compiling.
 Edit the sample where it lives; the generated modules here are outputs.
 
+The screenshots on the Lumen landing are example apps from the lumen repo's
+`apps/` directory, rendered by Lumen. To retake one, run the app headless with
+MCP enabled in its `lumen.toml` (`[mcp] simulate = true`), capture it, and
+save a 1x and a 2x WebP in `apps/lumen/public/shots/`:
+
+```sh
+lumenc run apps/kanban --headless --dpr 2 &
+lumenc screenshot kanban.png --port 7878
+```
+
 ## Pull requests
 
 Build the target you touched before opening the pull request, and say what you
