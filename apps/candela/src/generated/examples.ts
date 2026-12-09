@@ -2,17 +2,32 @@
 // Each example is a file in a product repo, read at build time. The
 // comment above a constant is where it came from; change it there.
 
-// docs/src/language/methods.md
-export const TOUR_METHODS = "struct Rect {\n    w: int,\n    h: int,\n}\n\nimpl Rect {\n    fn area(self) {\n        return self.w * self.h;\n    }\n\n    fn scaled(self, factor) {\n        return Rect { w: self.w * factor, h: self.h * factor };\n    }\n}\n\nfn main() {\n    let r = Rect { w: 2, h: 3 };\n    print(r.area());\n    print(r.scaled(2).area());\n}";
+// docs/src/index.md
+export const TASTE = "enum Shape {\n    Square(int),\n    Rect(int, int),\n}\n\nimpl Shape {\n    fn area(self) {\n        match self {\n            Square(s) => { return s * s; }\n            Rect(w, h) => { return w * h; }\n        }\n    }\n}\n\nfn main() {\n    let shapes = [Square(3), Rect(2, 5)];\n    let total = 0;\n    for shape in shapes {\n        total += shape.area();\n    }\n    print(\"total area: \" + string(total));\n}";
 
-// docs/src/language/enums.md
-export const TOUR_ENUMS = "enum Event {\n    Click(int, int),\n    Key(string),\n    Quit,\n}\n\nfn main() {\n    let e = Event::Click(3, 4);\n    match e {\n        Click(x, y) => { print(x + y); }\n        Key(name) => { print(name); }\n        Quit => { print(\"quit\"); }\n    }\n}";
+// docs/src/language/control-flow.md
+export const PATTERNS = "fn grade(score: int, pass: int) -> string {\n    return match score {\n        90..=100 => \"top\",\n        s if s >= pass => \"pass\",\n        0 | 1 => \"barely tried\",\n        _ => \"fail\",\n    };\n}\n\nfn main() {\n    print(grade(95, 50), grade(60, 50), grade(1, 50), grade(20, 50));\n}";
 
-// docs/src/language/functions.md
-export const TOUR_FUNCTIONS = "fn apply_all(f, xs) {\n    let out = [];\n    for x in xs {\n        out.push(f(x));\n    }\n    return out;\n}\n\nfn twice(x) {\n    return x * 2;\n}\n\nfn main() {\n    print(apply_all(twice, [1, 2, 3]));\n    print(apply_all(fn(v) { return v + 1; }, [1, 2]));\n}";
-
-// docs/src/language/collections.md
-export const TOUR_MAPS = "fn main() {\n    let ages = {\"ada\": 36, \"alan\": 41};\n    let by_number = {1: \"one\", 2: \"two\"};\n    let empty = {};\n    print(ages.len(), by_number.get(1), empty.len());\n}";
+// docs/src/language/error-handling.md
+export const ERRORS_AS_VALUES = "fn parse(text: string) -> int!string {\n    if text.parse<int>() is Some(n) {\n        return Ok(n);\n    }\n    return Err(\"not a number: \" + text);\n}\n\nfn sum(a: string, b: string) -> int!string {\n    let x = parse(a)?;\n    let y = parse(b)?;\n    return Ok(x + y);\n}\n\nfn main() {\n    print(sum(\"1\", \"2\"));\n    print(sum(\"1\", \"two\"));\n}";
 
 // docs/src/language/generics.md
-export const TOUR_GENERICS = "struct Cell<T> {\n    value: T,\n}\n\nimpl Cell<T> {\n    fn get(self) -> T {\n        return self.value;\n    }\n}\n\nfn main() {\n    let c = Cell<int>{ value: 3 };\n    print(c.get());\n}";
+export const GENERICS = "fn first<T>(items: T[]) -> T {\n    return items[0];\n}\n\nfn main() {\n    let nums = [10, 20, 30];\n    print(first(nums));\n    print(first<int>(nums));\n}";
+
+// docs/src/language/functions.md
+export const FUNCTIONS = "fn apply_all(f, xs) {\n    let out = [];\n    for x in xs {\n        out.push(f(x));\n    }\n    return out;\n}\n\nfn twice(x) {\n    return x * 2;\n}\n\nfn main() {\n    print(apply_all(twice, [1, 2, 3]));\n    print(apply_all(fn(v) => v + 1, [1, 2]));\n}";
+
+// docs/src/getting-started/hello-world.md
+export const HELLO = "fn main() {\n    let name = \"world\";\n    print(\"Hello, \" + name + \"!\");\n}";
+
+// docs/src/integration/embedding.md
+export const EMBED_RUST = "use candela::{Engine, Value};\n\nfn main() -> Result<(), candela::Diagnostic> {\n    let mut engine = Engine::new();\n    engine.register_host_fn(\"app\", \"width\", |name: &str| name.len() as i64);\n\n    let mut program = engine.compile(\n        r#\"\n        host \"app\" {\n            fn width(text: string) -> int;\n        }\n\n        fn banner(label: string) -> int {\n            return app::width(label) + 2;\n        }\n\n        fn main() {}\n        \"#,\n        \"banner.cdl\",\n    )?;\n\n    let cells = program.call(\"banner\", &[\"title\".into()])?;\n    assert_eq!(cells, Value::Int(7));\n    Ok(())\n}";
+
+// docs/src/integration/c-libraries.md
+export const DYLIB = "dylib \"z\" {\n    fn zlibVersion() -> string;\n}\n\nfn main() {\n    print(z::zlibVersion());\n}";
+
+// BENCHMARKS.md
+export const BENCH_TABLE = [["Program", "Candela", "candela-vm", "Python 3", "LuaJIT (-joff)", "LuaJIT"], ["Iterative fib(46) x 200000", "30.3", "3.2", "532", "29.4", "3.6"], ["Recursive fib", "94.2", "14.8", "273", "132", "20.4"], ["N-body, `nbody_lua` (N=500000)", "278", "44.4", "2151", "304", "47.1"], ["N-body, `nbody_py` (N=500000)", "362", "361", "2253", "418", "104"], ["Binary trees (N=16)", "299", "215", "759", "740", "604"], ["Quicksort (N=10000)", "170", "157", "513", "2265", "304"], ["Sqrt (N=0 to 9999999)", "104", "13.1", "582", "68.0", "37.5"], ["String.split(), Array.contains() x 50000", "3.3", "2.9", "13.7", "1.8", "0.8"], ["FizzBuzz, 1000000 iterations", "16.2", "15.6", "97.6", "50.4", "37.9"], ["Standard library operations x 100000", "43.6", "45.9", "137", "196", "158"], ["C FFI call overhead x 10000000", "195", "9.1", "2526", "349", "3.8"]];
+
+// BENCHMARKS.md
+export const BENCH_SETUP = "Measured on 2026-09-26 at commit c416050, on an Intel Core i9-12900K under Arch Linux, with Python 3.14 and LuaJIT 2.1. Both candela binaries are profile-guided release builds for x86-64-v3, made the way the release workflow makes them. Each program ran 21 times, the languages interleaved, every run pinned to one core, and every language printed the same result.";

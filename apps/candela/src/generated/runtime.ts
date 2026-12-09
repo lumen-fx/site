@@ -2,5 +2,6 @@
 // Measured from the runtime this build fetched, so the page cannot
 // quote a size the file does not have.
 
-// candela v0.0.6
-export const WASM_BYTES = 1023128;
+// Where the runtime came from: a release, or a local build.
+export const RUNTIME_SOURCE = "candela v0.3.1";
+export const WASM_BYTES: number = 2050612;

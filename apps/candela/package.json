@@ -6,7 +6,7 @@
   "description": "The Candela landing at candela.lumenfx.dev. A static Vite + React + TypeScript app.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/run-examples.mjs && tsc -b && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

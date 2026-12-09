@@ -1,14 +1,20 @@
-// Landing content for candela. The page runs the language rather than
-// describing it, so every sample here is a whole program that compiles, and
-// every one is pulled from the language documentation at build time. If a
-// sample stops working, the docs are wrong and the build says so.
+// Landing content for candela. Every code sample comes from the candela
+// documentation at build time (scripts/fetch_examples.py), and every output
+// shown beside one was printed by the runtime this page ships
+// (scripts/run-examples.mjs), so neither can drift from the release.
 import {
-  TOUR_ENUMS,
-  TOUR_FUNCTIONS,
-  TOUR_GENERICS,
-  TOUR_MAPS,
-  TOUR_METHODS,
+  BENCH_SETUP,
+  BENCH_TABLE,
+  DYLIB,
+  EMBED_RUST,
+  ERRORS_AS_VALUES,
+  FUNCTIONS,
+  GENERICS,
+  PATTERNS,
+  TASTE,
 } from "./generated/examples";
+import { BROKEN_REPORT, BROKEN_SOURCE, OUTPUTS } from "./generated/outputs";
+import { RUNTIME_SOURCE } from "./generated/runtime";
 
 export const REPO_URL = "https://github.com/lumen-fx/candela";
 export const DOCS_URL = "https://docs.lumenfx.dev/candela/";
@@ -17,98 +23,97 @@ export const LUMEN_URL = "https://lumenfx.dev/";
 export const LICENSE_URL = "https://github.com/lumen-fx/candela/blob/main/LICENSE";
 export const NOTICE_URL = "https://github.com/lumen-fx/candela/blob/main/NOTICE";
 export const KEEL_URL = "https://github.com/horacehoff/keel";
+export const BENCH_URL = "https://github.com/lumen-fx/candela/blob/main/BENCHMARKS.md";
+export const VSCODE_URL = "https://marketplace.visualstudio.com/items?itemName=lumen-fx.candela";
+
+export const doc = (page: string) => `${DOCS_URL}${page}`;
 
 // install.sh is served from this site's own root (see the CI packaging step).
 export const INSTALL_CMD = "curl -fsSL https://candela.lumenfx.dev/install.sh | sh";
 
-// The Windows installer, attached to every release.
+// The Windows installer, attached to every release under this name.
 export const MSI_URL =
-  "https://github.com/lumen-fx/candela/releases/latest/download/candela-x86_64-windows.msi";
+  "https://github.com/lumen-fx/candela/releases/latest/download/candela-windows-x86_64.msi";
 
-// What the prompt holds when the page opens: the smallest program that shows
-// the language has types and prints something.
-export const OPENING_LINES = ["let xs = [1, 2, 3]", "print(xs.len())"];
+// "v0.3.1" when the runtime came from a release; empty for a local build,
+// and then the page names no version.
+export const VERSION = RUNTIME_SOURCE.startsWith("candela v")
+  ? RUNTIME_SOURCE.slice("candela ".length)
+  : "";
 
-// How long a program may run in the browser before the runtime is stopped. A
-// prompt is a place to try a loop that never ends, so something has to end it.
+// How long a program may run in the browser before the runtime is stopped.
 export const RUN_TIMEOUT_MS = 5000;
 
-export interface TourEntry {
+export interface Sample {
   id: string;
-  title: string;
-  body: string;
+  tab: string;
+  file: string;
   code: string;
+  output: string;
+  docs: string;
+  /** The sample is meant to be rejected by the compiler. */
+  fails?: boolean;
 }
 
-export const TOUR: TourEntry[] = [
+export const SAMPLES: Sample[] = [
+  { id: "taste", tab: "A taste", file: "shapes.cdl", code: TASTE, output: OUTPUTS.TASTE, docs: doc("") },
   {
-    id: "methods",
-    title: "Methods on your own types",
-    body: "A struct holds typed fields and an impl block hangs methods off it. Calls resolve at compile time from the receiver's type, so dot syntax costs nothing at run time.",
-    code: TOUR_METHODS,
+    id: "patterns",
+    tab: "Patterns",
+    file: "grade.cdl",
+    code: PATTERNS,
+    output: OUTPUTS.PATTERNS,
+    docs: doc("language/control-flow/#patterns"),
   },
   {
-    id: "enums",
-    title: "Enums that carry payloads",
-    body: "Variants hold values, and match binds them by position. The checker knows what every arm can see, so a name that is not there is a compile error.",
-    code: TOUR_ENUMS,
-  },
-  {
-    id: "functions",
-    title: "Functions are values",
-    body: "Pass a named function by name or write one inline. The function receiving it does not care which it got.",
-    code: TOUR_FUNCTIONS,
-  },
-  {
-    id: "maps",
-    title: "Lists and maps built in",
-    body: "Both are literals in the language, not library types. Keys keep their type, so a map of ints is not quietly a map of strings.",
-    code: TOUR_MAPS,
+    id: "errors",
+    tab: "Errors as values",
+    file: "sum.cdl",
+    code: ERRORS_AS_VALUES,
+    output: OUTPUTS.ERRORS_AS_VALUES,
+    docs: doc("language/error-handling/"),
   },
   {
     id: "generics",
-    title: "Generics, monomorphised",
-    body: "A type parameter is instantiated per use and compiled separately, so a generic call runs as fast as the copy you would have written by hand.",
-    code: TOUR_GENERICS,
+    tab: "Generics",
+    file: "first.cdl",
+    code: GENERICS,
+    output: OUTPUTS.GENERICS,
+    docs: doc("language/generics/"),
+  },
+  {
+    id: "functions",
+    tab: "Functions",
+    file: "apply.cdl",
+    code: FUNCTIONS,
+    output: OUTPUTS.FUNCTIONS,
+    docs: doc("language/functions/"),
   },
 ];
 
-export interface RuntimeFact {
-  key: string;
-  body: string;
-}
+// The hello-world program from the docs with its string swapped for a number,
+// and the report the compiler printed for it.
+export const BROKEN: Sample = {
+  id: "mistake",
+  tab: "A mistake",
+  file: "hello.cdl",
+  code: BROKEN_SOURCE,
+  output: BROKEN_REPORT,
+  docs: doc("reference/errors/"),
+  fails: true,
+};
 
-export const RUNTIME_FACTS: RuntimeFact[] = [
-  {
-    key: "candela-vm",
-    body: "The shipping runtime loads and runs bytecode. No parser, no compiler, no REPL are linked into it; the goal is to keep it under a megabyte.",
-  },
-  {
-    key: ".cdlb",
-    body: "candela build compiles a program and everything it imports into one artifact, so it runs with no source tree present.",
-  },
-  {
-    key: "embedding",
-    body: "A host program registers typed functions over a C ABI, compiles once, and calls script functions by name.",
-  },
-  {
-    key: "c libraries",
-    body: "Declare a dylib block and call C functions with ordinary syntax. The call overhead is a fraction of what a scripting language usually charges.",
-  },
-];
+export { BENCH_SETUP, DYLIB, EMBED_RUST };
 
-// From BENCHMARKS.md in the candela repository: median wall-clock time,
-// Intel Core i9-12900K, Arch Linux. An illustrative selection.
-export interface Bench {
+// The benchmark table from BENCHMARKS.md: a header row, then one row per
+// program with a median time in milliseconds per column.
+export interface BenchRow {
   name: string;
-  candela: string;
-  python: string;
-  luajit: string;
+  times: number[];
 }
 
-export const BENCHMARKS: Bench[] = [
-  { name: "Iterative fib", candela: "30.3 ms", python: "541 ms", luajit: "29.7 ms" },
-  { name: "FizzBuzz x1M", candela: "16.3 ms", python: "98.1 ms", luajit: "50.5 ms" },
-  { name: "String / array ops", candela: "3.5 ms", python: "14.0 ms", luajit: "2.0 ms" },
-  { name: "C FFI x10M", candela: "193 ms", python: "2512 ms", luajit: "350 ms" },
-];
+export const BENCH_COLUMNS: string[] = BENCH_TABLE[0].slice(1);
+export const BENCH_ROWS: BenchRow[] = BENCH_TABLE.slice(1).map((row) => ({
+  name: row[0].replace(/`/g, ""),
+  times: row.slice(1).map(Number),
+}));
