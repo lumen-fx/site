@@ -4,7 +4,7 @@ import { Tabs } from "../components/Tabs";
 import { Window } from "../components/Window";
 import { APPS_URL, GALLERY } from "../data";
 
-// The example apps in the lumen repo, one at a time.
+// Apps built with Lumen, one at a time.
 export function Gallery() {
   const [active, setActive] = useState(0);
   const app = GALLERY[active];
@@ -12,20 +12,18 @@ export function Gallery() {
   return (
     <Section
       id="apps"
-      kicker="Example apps"
-      title="Real apps, in the repo, rendered by Lumen."
+      kicker="Apps"
+      title="Desktop software, drawn by Lumen."
       lede={
         <>
-          These apps are in the <a href={APPS_URL}>apps directory</a>, run headless and
-          captured with <code>lumenc screenshot</code>. The data in them is invented. Clone the
-          repo and run any of them.
+          Each one runs headless here and is captured with <code>lumenc screenshot</code>.
         </>
       }
     >
       <div className="gallery">
         <Tabs
           id="gallery"
-          label="Example apps"
+          label="Apps"
           names={GALLERY.map((g) => g.shot.title)}
           active={active}
           onSelect={setActive}
@@ -46,7 +44,7 @@ export function Gallery() {
           <div className="gallery__info">
             <p className="gallery__body">{app.body}</p>
             <a className="gallery__src" href={`${APPS_URL}/${app.dir}`}>
-              apps/{app.dir}
+              Source
             </a>
           </div>
         </div>

@@ -3,31 +3,27 @@ import { Window } from "../components/Window";
 import { RELOAD_AFTER, RELOAD_BEFORE } from "../data";
 
 const DIFF = `:root {
--  --accent: #5b8cff;
--  --s-a:    #5b8cff;
--  --card:   #111621;
--  --ink:    #0a0d13;
-+  --accent: #e879f9;
-+  --s-a:    #e879f9;
-+  --card:   #17111f;
-+  --ink:    #0f0b16;
+-  --accent:    #6b8cff;
+-  --accent-bg: #1a2240;
++  --accent:    #2fc9a4;
++  --accent-bg: #123029;
 }`;
 
-// One save, captured from a live headless run of the Lookout example.
+// One save, captured from a live headless run of Lookout.
 export function EditLoop() {
   return (
     <Section
       id="reload"
       kicker="The edit loop"
       title="Save the file. Keep your place."
-      lede="lumenc run watches your markup, CSS and scripts. A save updates the open window: signal values carry over, and an element with an id keeps its typed text and scroll position."
+      lede="lumenc run watches your markup, CSS and scripts. A save updates the open window: signal values carry over, an element with an id keeps its typed text and scroll position, and on_ready runs again so the script can put back what it set."
     >
       <div className="reload">
         <figure className="reload__pane">
           <Window shot={RELOAD_BEFORE} sizes="(max-width: 860px) 100vw, 520px" />
           <figcaption>
-            <span className="reload__step">1</span> Chart <code>checkout-api</code> over 6 hours
-            and acknowledge an incident.
+            <span className="reload__step">1</span> Open Processes, filter for{" "}
+            <code>rust-analyzer</code> and select one.
           </figcaption>
         </figure>
         <div className="reload__save">
@@ -51,8 +47,8 @@ export function EditLoop() {
         <figure className="reload__pane">
           <Window shot={RELOAD_AFTER} sizes="(max-width: 860px) 100vw, 520px" />
           <figcaption>
-            <span className="reload__step">3</span> New colours, in the canvas charts too. The
-            service, the range and the incident keep their state.
+            <span className="reload__step">3</span> The new accent everywhere. The view, the filter
+            and the selection stay.
           </figcaption>
         </figure>
       </div>

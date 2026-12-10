@@ -1,11 +1,9 @@
 // Landing content for Lumen. Code samples come from the generated module, read
 // out of the lumen repo and the counter template at build time. Screenshots in
-// public/shots/ are rendered by Lumen itself. The example apps come from the
-// lumen repo's apps/ directory: `lumenc run <app> --headless --dpr 2`, then
-// `lumenc screenshot`. Keystone and pixl are separate apps built on Lumen:
-// pixl was captured from a headless run, Keystone inside a headless weston so
-// its game process could share frames with it. Each shot has a 1x and a 2x
-// WebP.
+// public/shots/ are rendered by Lumen itself, each from a headless run
+// (`lumenc run <app> --headless --dpr 2`, then `lumenc screenshot`); Keystone's
+// ran inside a headless weston so its game process could share frames with
+// it. Each shot has a 1x and a 2x WebP.
 import type { Lang } from "./lib/highlight";
 import {
   COUNTER_CDL,
@@ -54,27 +52,27 @@ const LOOKOUT = shot(
   "Lookout",
   1440,
   900,
-  "Lookout, a Lumen operations dashboard: four headline numbers with sparklines, a p95 latency chart for three regions against a dashed objective line, a list of incidents, a service table with CPU bars, and an error budget ring.",
+  "Lookout, a system monitor: CPU, memory, network and disk numbers with sparklines, CPU and memory history charts for the last minute, a bar for each of 24 cores, and a list of alert rules.",
 );
 const ARCLINE = shot(
   "arcline",
   "Arcline",
   1440,
   900,
-  "Arcline, a Lumen music arrangement view: a transport bar, eight coloured tracks of clips with waveforms and MIDI notes under a moving playhead, a drum machine, compressor and EQ for the selected track, and a mixer with level meters.",
+  "Arcline, a multitrack audio player: four tracks of waveform clips under a moving playhead, the selected track's waveform with its length, peak and RMS, and a mixer with faders, pan and level meters.",
 );
 const QUARRY = shot(
-  "quarry-palette",
+  "quarry",
   "Quarry",
   1440,
   900,
-  "Quarry, a Lumen code editor view: a file tree and outline on the left, syntax-highlighted Rust with a minimap, a terminal panel with a test run, and the command palette open over the editor listing files to go to.",
+  "Quarry, a code editor: a file tree and outline on the left, highlighted Rust with a minimap, and a terminal panel that has listed the project's source files.",
 );
 
 export const HERO_BACK = ARCLINE;
 export const HERO_FRONT = LOOKOUT;
 
-// Production editors built on Lumen, outside the Lumen repo.
+// Editors built on Lumen.
 export const PIXL_URL = "https://github.com/lumen-fx/pixl";
 
 export interface ProductionApp {
@@ -93,7 +91,7 @@ export const PRODUCTION: ProductionApp[] = [
       "Keystone",
       1440,
       900,
-      "Keystone editing a Bevy example game: a 3D courtyard with gems, slimes and a lava pool in the Scene view, a move gizmo on the selected Patrol Slime, the scene hierarchy on the left, the inspector with the slime's route and speed on the right, and an asset browser with model thumbnails below.",
+      "Keystone editing a Bevy game: a 3D courtyard with gems, slimes and a lava pool in the Scene view, a move gizmo on the selected Patrol Slime, the scene hierarchy on the left, the inspector with the slime's route and speed on the right, and an asset browser with model thumbnails below.",
     ),
   },
   {
@@ -105,7 +103,7 @@ export const PRODUCTION: ProductionApp[] = [
       "pixl",
       1440,
       900,
-      "pixl editing a four-frame pixel-art scene of a snowy log cabin at night with a campfire, pines and a full moon, with the tool bar on the left, a timeline of named layers below, and colour, palette and history panels on the right.",
+      "pixl editing an animated pixel-art worker carrying a ladder: the sprite at 800 percent, a timeline of 76 frames over four layers with tagged animations, and the sprite's palette beside the canvas.",
     ),
   },
 ];
@@ -148,7 +146,7 @@ export const COUNTER_FILES: SourceFile[] = [
   },
 ];
 
-// Example apps from the lumen repo, each run and captured headless.
+// Apps in the gallery, each run and captured headless.
 export interface GalleryApp {
   dir: string;
   body: string;
@@ -158,36 +156,35 @@ export interface GalleryApp {
 export const GALLERY: GalleryApp[] = [
   {
     dir: "lookout",
-    body: "An operations dashboard. The charts are canvases the script redraws every second from a seeded generator, and the service table and incidents are array signals rendered by <for>.",
+    body: "A system monitor for Linux. It samples the kernel's counters every two seconds and charts CPU, memory, network and disk, lists every process with a way to end one, shows file system use, and checks alert rules.",
     shot: LOOKOUT,
   },
   {
-    dir: "arcline",
-    body: "A music arrangement view. Clips, waveforms, knobs and meters are drawn on canvas, and the playhead runs from the frame loop. It plays no sound.",
-    shot: ARCLINE,
+    dir: "quarry",
+    body: "A code editor. It opens a folder, highlights Rust, TOML and Markdown as you type, keeps an outline, a minimap and a problems list in step with the buffer, saves with Ctrl+S, and runs your shell in the folder.",
+    shot: QUARRY,
   },
   {
-    dir: "quarry",
-    body: "A code editor view. A tokenizer in the script turns Rust, TOML and Markdown into one label per token, and the command palette opens files.",
-    shot: QUARRY,
+    dir: "arcline",
+    body: "A multitrack player for WAV files. Mute, solo, gain and pan change what you hear, the meters read the samples under the playhead, and you can import your own tracks.",
+    shot: ARCLINE,
   },
 ];
 
-// One save during a live run of Lookout, after picking a service, a range
-// and an incident.
+// One save during a live run of Lookout.
 export const RELOAD_BEFORE = shot(
   "lookout-before",
   "Lookout",
   1440,
   900,
-  "Lookout before the save: checkout-api is selected, the range is 6 hours, the first incident is acknowledged, and the charts are blue.",
+  "Lookout before the save: the Processes view filtered for rust-analyzer, with one process selected and a blue accent.",
 );
 export const RELOAD_AFTER = shot(
   "lookout-after",
   "Lookout",
   1440,
   900,
-  "Lookout after the save: the same service, range and incident state, with the first region's line, the sparklines and the accent turned pink.",
+  "Lookout after the save: the same view, filter and selection, with the accent turned green.",
 );
 
 // Drive Lumen from a host language instead of scripting it. Each sample is

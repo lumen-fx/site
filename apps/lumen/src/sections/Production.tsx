@@ -2,15 +2,14 @@ import { Section } from "../components/Section";
 import { Window } from "../components/Window";
 import { PRODUCTION } from "../data";
 
-// Editors built on Lumen outside its repo, each with what it is and whether
-// you can get it.
+// Editors built on Lumen, each with what it is and whether you can get it.
 export function Production() {
   return (
     <Section
       id="production"
       kicker="Built on Lumen"
-      title="Two editors run on it today."
-      lede="Keystone and pixl are full desktop editors built on Lumen by Lumen's author. Both screenshots are the apps themselves, rendered by Lumen."
+      title="Full editors run on it."
+      lede="A game editor and a pixel-art editor, each drawn entirely by Lumen."
     >
       <div className="prod">
         {PRODUCTION.map((app) => (
