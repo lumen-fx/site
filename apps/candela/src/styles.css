@@ -1,11 +1,12 @@
 /*
  * The candela landing.
  *
- * Plum for the page and anything you can act on, and the flame's orange for
- * the mark and for candela's own numbers in the benchmarks. Code always sits
- * on a dark surface, the way it does in a terminal, so its colours and
- * candela's own error colours read the same in both schemes. Space Grotesk
- * carries headings and prose; JetBrains Mono carries code and labels.
+ * Black, white and greys only. Type weight, rules and spacing carry the
+ * design; in the benchmarks candela is the solid bar and its rivals are
+ * hatched outlines. Code always sits on a dark surface, the way it does in a
+ * terminal, and syntax is told apart by grey level, weight and italics.
+ * Space Grotesk carries headings and prose; JetBrains Mono carries code and
+ * labels.
  */
 
 @font-face {
@@ -33,50 +34,49 @@
     monospace;
   --label: var(--code);
 
-  /* Plum, with the flame's orange kept for the mark and for candela's own
-     numbers in the benchmarks. */
-  --bg: #150c14;
-  --bg-2: #1d121c;
-  --line: #33212f;
-  --fg: #f3e9f0;
-  --dim: #bfa9b9;
-  --faint: #a08c9b;
-  --accent: #c86bd8;
-  --accent-hi: #e8a6f2;
-  --accent-hover: #da8ae8;
-  --accent-ink: #da8ae8;
-  --on-accent: #1a0619;
-  --code-accent: #e8a6f2;
-  --focus: #e8a6f2;
-  --glow: rgba(200, 107, 216, 0.13);
-  --shadow: rgba(200, 107, 216, 0.28);
-  --select: rgba(232, 166, 242, 0.28);
-  --muted-bar: #4d3f4a;
-  --ours: #ff7a33;
-  --ours-ink: #ff8a4c;
+  /* Black, white and greys only. Weight, rules and spacing carry the rest. */
+  --bg: #0a0a0a;
+  --bg-2: #141414;
+  --line: #2b2b2b;
+  --fg: #f2f2f2;
+  --dim: #b5b5b5;
+  --faint: #9c9c9c;
+  --accent: #f2f2f2;
+  --accent-hi: #ffffff;
+  --accent-hover: #cfcfcf;
+  --accent-ink: #ffffff;
+  --on-accent: #0a0a0a;
+  --code-accent: #ffffff;
+  --focus: #ffffff;
+  --glow: rgba(255, 255, 255, 0.05);
+  --shadow: rgba(0, 0, 0, 0);
+  --select: rgba(255, 255, 255, 0.25);
+  --muted-bar: #6e6e6e;
+  --ours: #f2f2f2;
+  --ours-ink: #ffffff;
 
   /* Code surfaces are dark in both schemes. */
-  --code-bg: #0c070b;
-  --code-bar: #160e15;
-  --code-line: #2a1b27;
-  --code-fg: #f3e9f0;
-  --code-dim: #ab97a6;
-  --out-bg: #090509;
+  --code-bg: #050505;
+  --code-bar: #111111;
+  --code-line: #262626;
+  --code-fg: #ececec;
+  --code-dim: #a6a6a6;
+  --out-bg: #000000;
 
-  --tok-comment: #a08c9b;
-  --tok-string: #e8c47a;
-  --tok-number: #ffa36b;
-  --tok-keyword: #da8ae8;
-  --tok-literal: #f2b6f7;
-  --tok-type: #8fd3c8;
-  --tok-fn: #fbf4f9;
+  --tok-comment: #999999;
+  --tok-string: #b8b8b8;
+  --tok-number: #e3e3e3;
+  --tok-keyword: #ffffff;
+  --tok-literal: #e3e3e3;
+  --tok-type: #d4d4d4;
+  --tok-fn: #ffffff;
 
-  /* candela's own report colours, on the dark code surface. */
-  --ansi-red: #ff6b6b;
-  --ansi-green: #9fd68b;
-  --ansi-yellow: #f0c674;
-  --ansi-blue: #8fb8e8;
-  --ansi-cyan: #86ccc4;
+  /* candela's report colours, mapped onto greys and weight. */
+  --ansi-red: #ffffff;
+  --ansi-green: #d4d4d4;
+  --ansi-yellow: #e3e3e3;
+  --ansi-blue: #d4d4d4;
+  --ansi-cyan: #d4d4d4;
 
   --radius: 6px;
   --wrap: 1200px;
@@ -85,21 +85,21 @@
 
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #faf5f9;
-    --bg-2: #f2e8f0;
-    --line: #e3d1df;
-    --fg: #220f1e;
-    --dim: #57404f;
-    --faint: #6d5666;
-    --accent: #9b2fae;
-    --accent-hover: #82219a;
-    --accent-ink: #82219a;
+    --bg: #ffffff;
+    --bg-2: #f2f2f2;
+    --line: #d4d4d4;
+    --fg: #0a0a0a;
+    --dim: #404040;
+    --faint: #5a5a5a;
+    --accent: #0a0a0a;
+    --accent-hover: #3a3a3a;
+    --accent-ink: #0a0a0a;
     --on-accent: #ffffff;
-    --focus: #82219a;
-    --glow: rgba(155, 47, 174, 0.08);
-    --muted-bar: #cdbdc9;
-    --ours: #e8590c;
-    --ours-ink: #b4410a;
+    --focus: #0a0a0a;
+    --glow: rgba(0, 0, 0, 0.03);
+    --muted-bar: #8a8a8a;
+    --ours: #0a0a0a;
+    --ours-ink: #0a0a0a;
   }
 }
 
@@ -269,6 +269,14 @@ kbd {
 }
 .btn--accent:hover {
   background: var(--accent-hover);
+}
+/* On the dark code panel the button is white in both schemes. */
+.pg .btn--accent {
+  background: var(--code-fg);
+  color: var(--code-bg);
+}
+.pg .btn--accent:hover {
+  background: #cfcfcf;
 }
 .btn--accent:disabled {
   opacity: 0.5;
@@ -640,21 +648,23 @@ main {
 }
 .tok-keyword {
   color: var(--tok-keyword);
+  font-weight: 700;
 }
 .tok-literal {
   color: var(--tok-literal);
 }
 .tok-type {
   color: var(--tok-type);
+  font-style: italic;
 }
 .tok-fn {
   color: var(--tok-fn);
-  font-weight: 600;
 }
 
 /* candela's own error colours, kept as it prints them. */
 .ansi-red {
   color: var(--ansi-red);
+  font-weight: 700;
 }
 .ansi-green {
   color: var(--ansi-green);
@@ -664,6 +674,7 @@ main {
 }
 .ansi-blue {
   color: var(--ansi-blue);
+  font-style: italic;
 }
 .ansi-cyan {
   color: var(--ansi-cyan);
@@ -813,7 +824,13 @@ main {
   background: var(--ours);
 }
 .duel__bar--theirs {
-  background: var(--muted-bar);
+  box-sizing: border-box;
+  border: 1px solid var(--muted-bar);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--muted-bar) 0 1px,
+    transparent 1px 4px
+  );
 }
 .duel__label {
   color: var(--faint);
@@ -861,7 +878,7 @@ main {
 }
 .flow__step--hot {
   border-color: var(--accent);
-  box-shadow: 0 0 2.5rem -1rem var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .flow__tag {
   color: var(--faint);
