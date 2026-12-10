@@ -10,9 +10,10 @@ export function Hero() {
           Native desktop apps, written as markup and CSS.
         </h1>
         <p className="hero__lede">
-          Lumen draws your app's window itself, on the GPU or the CPU. There is no browser engine,
-          no JavaScript runtime and no webview. Save a file while the app runs and the window
-          updates in place.
+          Lumen draws your app's window itself, on the GPU or the CPU, with no browser engine
+          and no JavaScript runtime in its core. An app that needs a web page or a JavaScript
+          library declares the webview or js module, and only that app carries it. Save a file
+          while the app runs and the window updates in place.
         </p>
         <InstallLine />
         <p className="hero__note">
@@ -55,7 +56,7 @@ export function Hero() {
           />
         </div>
         <figcaption className="hero__cap">
-          Example apps from the Lumen repo, rendered by Lumen.
+          Drawn by Lumen and captured from a headless run.
         </figcaption>
       </figure>
     </section>
