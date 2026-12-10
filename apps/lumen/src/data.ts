@@ -264,16 +264,45 @@ export const CAPABILITIES: Capability[] = [
   },
 ];
 
-// Lumen's frame time while scrolling a 10,000-row list at 1000 px/s, in ms,
-// from the guibench suite: the median of its 3 passes, under a nested headless
-// weston on an Intel Core i9-12900K under Arch Linux, with Lumen from its
-// release archive.
+// Numbers from one run of the guibench suite under a nested headless weston on
+// an Intel Core i9-12900K under Arch Linux, with Lumen 0.1.0 from its release
+// archive and the bench apps scripted in candela. Every figure is a median and
+// matches the suite's results.md for that run.
 export const BENCH_VERSION = "0.1.0";
-export const BENCH_DATE = "December 2026";
+export const BENCH_DATE = "2026-12-10";
+
+// The same hello-world app in nine frameworks, sorted by startup. Startup is
+// process spawn to first frame in ms (20 launches). Memory is idle PSS in MiB
+// (3 launches). Binary is the stripped on-disk size in MiB; for Lumen it is
+// lumenc plus the engine library and the Rust standard library it loads. The
+// toolkit rows link shared libraries the table does not count.
+export interface BenchRow {
+  framework: string;
+  note?: string;
+  startup: number;
+  mem: number;
+  binary: string;
+  self?: boolean;
+}
+
+export const BENCH: BenchRow[] = [
+  { framework: "Qt Widgets", note: "native", startup: 30.4, mem: 24.6, binary: "toolkit" },
+  { framework: "GTK4", note: "native", startup: 59.3, mem: 42.3, binary: "toolkit" },
+  { framework: "Slint", startup: 71.8, mem: 49.4, binary: "19.4" },
+  { framework: "Qt Quick", startup: 76.9, mem: 84.0, binary: "toolkit" },
+  { framework: "egui", startup: 78.1, mem: 48.3, binary: "18.6" },
+  { framework: "Lumen", startup: 92.4, mem: 89.9, binary: "86.7", self: true },
+  { framework: "iced", startup: 96.1, mem: 57.6, binary: "14.2" },
+  { framework: "Flutter", startup: 124.7, mem: 94.4, binary: "5.1 + engine" },
+  { framework: "Tauri", note: "webview", startup: 153.7, mem: 78.7, binary: "5.3 + webkit" },
+];
+
+// Lumen's frame time while scrolling a 10,000-row list at 1000 px/s, in ms,
+// the median of the suite's 3 passes from the same run.
 export const FRAME = [
   { key: "p50", ms: 16.6 },
-  { key: "p95", ms: 17.7 },
-  { key: "p99", ms: 18.7 },
+  { key: "p95", ms: 17.2 },
+  { key: "p99", ms: 18.5 },
 ];
 export const FRAME_BUDGET = 16.67;
 
