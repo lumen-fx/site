@@ -264,41 +264,16 @@ export const CAPABILITIES: Capability[] = [
   },
 ];
 
-// The same hello-world app in nine frameworks, from the guibench suite, sorted
-// by startup. Medians of one run of the suite's defaults (20 launches for
-// startup, 3 for memory) under a nested headless weston on an Intel Core
-// i9-12900K under Arch Linux, with Lumen 0.0.12 from its release installer.
-// Startup is exec to first frame in ms. Memory is idle PSS in MiB. Binary is
-// the stripped on-disk size in MiB; for Lumen it is lumenc plus the engine
-// library, the standard library and the script host the app loads. The
-// toolkit rows link shared libraries the table does not count.
-export interface BenchRow {
-  framework: string;
-  note?: string;
-  startup: number;
-  mem: number;
-  binary: string;
-  self?: boolean;
-}
-
-export const BENCH: BenchRow[] = [
-  { framework: "Qt Widgets", note: "native", startup: 29, mem: 25, binary: "toolkit" },
-  { framework: "GTK4", note: "native", startup: 60, mem: 45, binary: "toolkit" },
-  { framework: "Slint", startup: 70, mem: 60, binary: "19.4" },
-  { framework: "egui", startup: 74, mem: 59, binary: "18.6" },
-  { framework: "Qt Quick", startup: 76, mem: 90, binary: "toolkit" },
-  { framework: "Lumen", startup: 86, mem: 105, binary: "97.8", self: true },
-  { framework: "iced", startup: 87, mem: 67, binary: "14.2" },
-  { framework: "Flutter", startup: 121, mem: 94, binary: "5.1 + engine" },
-  { framework: "Tauri", note: "webview", startup: 150, mem: 87, binary: "5.3 + webkit" },
-];
-
 // Lumen's frame time while scrolling a 10,000-row list at 1000 px/s, in ms,
-// the median of the suite's 3 passes from the same run.
+// from the guibench suite: the median of its 3 passes, under a nested headless
+// weston on an Intel Core i9-12900K under Arch Linux, with Lumen from its
+// release archive.
+export const BENCH_VERSION = "0.1.0";
+export const BENCH_DATE = "December 2026";
 export const FRAME = [
   { key: "p50", ms: 16.6 },
-  { key: "p95", ms: 17.5 },
-  { key: "p99", ms: 18.5 },
+  { key: "p95", ms: 17.7 },
+  { key: "p99", ms: 18.7 },
 ];
 export const FRAME_BUDGET = 16.67;
 

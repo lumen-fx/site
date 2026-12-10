@@ -718,10 +718,7 @@ main {
 /* ---------- measured ---------- */
 
 .measured {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: start;
+  max-width: 720px;
 }
 .measured figcaption {
   font-weight: 500;
@@ -768,70 +765,6 @@ main {
 .frames__val {
   text-align: right;
 }
-.startup {
-  min-width: 0;
-}
-.startup table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-.startup th,
-.startup td {
-  padding: 8px 8px;
-  text-align: right;
-  border-bottom: 1px solid var(--line);
-  white-space: nowrap;
-}
-.startup thead th {
-  font: 500 12px var(--font-mono);
-  color: var(--faint);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-.startup th[scope="row"],
-.startup thead th:first-child {
-  text-align: left;
-  font-weight: 500;
-}
-.startup__note {
-  margin-left: 8px;
-  font: 12px var(--font-mono);
-  color: var(--faint);
-}
-.startup td.startup__barcol {
-  width: 40%;
-}
-.startup__cell {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.startup__bar {
-  flex: 1;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--raise-2);
-}
-.startup__bar span {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: var(--faint);
-}
-.startup__num {
-  width: 3ch;
-  font-family: var(--font-mono);
-}
-.startup__self th,
-.startup__self td {
-  color: var(--text);
-  background: rgba(47, 75, 255, 0.12);
-}
-.startup__self .startup__bar span {
-  background: var(--blue);
-}
-
 /* ---------- get started ---------- */
 
 .start {
@@ -936,7 +869,6 @@ main {
 @media (max-width: 1000px) {
   .files,
   .langs,
-  .measured,
   .start,
   .web {
     grid-template-columns: minmax(0, 1fr);
@@ -976,20 +908,6 @@ main {
   }
   .hero__windows {
     padding-bottom: 0;
-  }
-  .startup th,
-  .startup td {
-    padding: 8px 4px;
-    font-size: 13px;
-  }
-  .startup__note {
-    display: none;
-  }
-  .startup td.startup__barcol {
-    width: auto;
-  }
-  .startup__bar {
-    display: none;
   }
   .install__cmd {
     white-space: normal;
