@@ -1,10 +1,12 @@
 /*
  * The candela landing.
  *
- * Black, white and greys only. Type weight, rules and spacing carry the
- * design; in the benchmarks candela is the solid bar and its rivals are
- * hatched outlines. Code always sits on a dark surface, the way it does in a
- * terminal, and syntax is told apart by grey level, weight and italics.
+ * Black, white and greys for the page; type weight, rules and spacing carry
+ * the design. Colour lives in three places: the orange flame mark, a few
+ * orange details (the version tag, focus rings, link hover, the active tab,
+ * candela's benchmark figures), and the dark code panels, which keep syntax
+ * colours and candela's error report as the command line prints it. In the
+ * benchmarks candela is the solid bar and its rivals are hatched outlines.
  * Space Grotesk carries headings and prose; JetBrains Mono carries code and
  * labels.
  */
@@ -46,14 +48,16 @@
   --accent-hover: #cfcfcf;
   --accent-ink: #ffffff;
   --on-accent: #0a0a0a;
-  --code-accent: #ffffff;
-  --focus: #ffffff;
+  --code-accent: #ff7a33;
+  --focus: #ff7a33;
   --glow: rgba(255, 255, 255, 0.05);
   --shadow: rgba(0, 0, 0, 0);
   --select: rgba(255, 255, 255, 0.25);
   --muted-bar: #6e6e6e;
   --ours: #f2f2f2;
-  --ours-ink: #ffffff;
+  --ours-ink: #ff8a4c;
+  --orange: #ff7a33;
+  --orange-ink: #ff8a4c;
 
   /* Code surfaces are dark in both schemes. */
   --code-bg: #050505;
@@ -63,20 +67,22 @@
   --code-dim: #a6a6a6;
   --out-bg: #000000;
 
-  --tok-comment: #999999;
-  --tok-string: #b8b8b8;
-  --tok-number: #e3e3e3;
-  --tok-keyword: #ffffff;
-  --tok-literal: #e3e3e3;
-  --tok-type: #d4d4d4;
-  --tok-fn: #ffffff;
+  /* Inside the code panels colour comes back: muted hues that sit on
+     near-black beside the orange mark. */
+  --tok-comment: #8c8c8c;
+  --tok-string: #a9c48b;
+  --tok-number: #d9b46a;
+  --tok-keyword: #e8915e;
+  --tok-literal: #d9b46a;
+  --tok-type: #8fb8cc;
+  --tok-fn: #c8aedb;
 
-  /* candela's report colours, mapped onto greys and weight. */
-  --ansi-red: #ffffff;
-  --ansi-green: #d4d4d4;
-  --ansi-yellow: #e3e3e3;
-  --ansi-blue: #d4d4d4;
-  --ansi-cyan: #d4d4d4;
+  /* candela's report colours, as the command line prints them. */
+  --ansi-red: #ff6b6b;
+  --ansi-green: #9fd68b;
+  --ansi-yellow: #f0c674;
+  --ansi-blue: #8fb8e8;
+  --ansi-cyan: #86ccc4;
 
   --radius: 6px;
   --wrap: 1200px;
@@ -95,11 +101,12 @@
     --accent-hover: #3a3a3a;
     --accent-ink: #0a0a0a;
     --on-accent: #ffffff;
-    --focus: #0a0a0a;
+    --focus: #b4410a;
     --glow: rgba(0, 0, 0, 0.03);
     --muted-bar: #8a8a8a;
     --ours: #0a0a0a;
-    --ours-ink: #0a0a0a;
+    --ours-ink: #b4410a;
+    --orange-ink: #b4410a;
   }
 }
 
@@ -152,6 +159,7 @@ a {
   text-decoration-thickness: 1px;
 }
 a:hover {
+  color: var(--orange-ink);
   text-decoration-thickness: 2px;
 }
 
@@ -243,7 +251,7 @@ kbd {
   text-transform: uppercase;
 }
 .eyebrow a {
-  color: inherit;
+  color: var(--orange-ink);
 }
 .eyebrow__sep {
   color: var(--faint);
@@ -648,7 +656,6 @@ main {
 }
 .tok-keyword {
   color: var(--tok-keyword);
-  font-weight: 700;
 }
 .tok-literal {
   color: var(--tok-literal);
@@ -664,7 +671,6 @@ main {
 /* candela's own error colours, kept as it prints them. */
 .ansi-red {
   color: var(--ansi-red);
-  font-weight: 700;
 }
 .ansi-green {
   color: var(--ansi-green);
@@ -674,7 +680,6 @@ main {
 }
 .ansi-blue {
   color: var(--ansi-blue);
-  font-style: italic;
 }
 .ansi-cyan {
   color: var(--ansi-cyan);
