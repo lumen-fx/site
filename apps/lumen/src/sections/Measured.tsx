@@ -81,8 +81,8 @@ export function Measured() {
       </div>
       <p className="section__aside">
         Lumen {BENCH_VERSION}, measured {BENCH_DATE} on an Intel Core i9-12900K under Arch Linux, in
-        a nested headless weston. Lumen's binary is the lumenc toolchain with its engine library and
-        the Rust standard library, because the apps run through lumenc rather than as a packaged app.
+        a nested headless weston. Lumen's binary is the whole folder lumenc package ships for hello,
+        engine and Rust standard library included.
         Lumen and iced start in times the suite cannot tell apart, and so do Qt Quick and egui. Run
         it yourself: <a href={BENCH_URL}>guibench</a> builds every entry from source and prints the
         same tables.
