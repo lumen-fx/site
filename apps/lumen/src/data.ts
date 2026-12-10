@@ -274,8 +274,9 @@ export const BENCH_DATE = "2026-12-10";
 // The same hello-world app in nine frameworks, sorted by startup. Startup is
 // process spawn to first frame in ms (20 launches). Memory is idle PSS in MiB
 // (3 launches). Binary is the stripped on-disk size in MiB; for Lumen it is
-// lumenc plus the engine library and the Rust standard library it loads. The
-// toolkit rows link shared libraries the table does not count.
+// the whole folder `lumenc package` produces for hello (engine, runtime, Rust
+// standard library, candela host, crash helper). The toolkit rows link shared
+// libraries the table does not count.
 export interface BenchRow {
   framework: string;
   note?: string;
@@ -291,7 +292,7 @@ export const BENCH: BenchRow[] = [
   { framework: "Slint", startup: 71.8, mem: 49.4, binary: "19.4" },
   { framework: "Qt Quick", startup: 76.9, mem: 84.0, binary: "toolkit" },
   { framework: "egui", startup: 78.1, mem: 48.3, binary: "18.6" },
-  { framework: "Lumen", startup: 92.4, mem: 89.9, binary: "86.7", self: true },
+  { framework: "Lumen", startup: 92.4, mem: 89.9, binary: "43.5", self: true },
   { framework: "iced", startup: 96.1, mem: 57.6, binary: "14.2" },
   { framework: "Flutter", startup: 124.7, mem: 94.4, binary: "5.1 + engine" },
   { framework: "Tauri", note: "webview", startup: 153.7, mem: 78.7, binary: "5.3 + webkit" },
